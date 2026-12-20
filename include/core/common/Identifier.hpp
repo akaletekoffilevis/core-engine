@@ -34,11 +34,13 @@ struct EventTag;
 struct TaskTag;
 struct ResourceTag;
 struct DecisionTag;
+struct StateTag;
 
 using EventId = Identifier<EventTag>;
 using TaskId = Identifier<TaskTag>;
 using ResourceId = Identifier<ResourceTag>;
 using DecisionId = Identifier<DecisionTag>;
+using StateId = Identifier<StateTag>;
 
 class IIdGenerator {
  public:

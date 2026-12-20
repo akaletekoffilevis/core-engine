@@ -58,6 +58,10 @@ add_executable(core_engine_unit_queues_priority unit/queues_priority.cpp)
 target_link_libraries(core_engine_unit_queues_priority PRIVATE core::engine)
 add_test(NAME queues_priority COMMAND core_engine_unit_queues_priority)
 
+add_executable(core_engine_unit_states_state_machine unit/states_state_machine.cpp)
+target_link_libraries(core_engine_unit_states_state_machine PRIVATE core::engine)
+add_test(NAME states_state_machine COMMAND core_engine_unit_states_state_machine)
+
 add_executable(core_engine_integration_queue_polymorphism integration/queue_polymorphism.cpp)
 target_link_libraries(core_engine_integration_queue_polymorphism PRIVATE core::engine)
 add_test(NAME queue_polymorphism COMMAND core_engine_integration_queue_polymorphism)
