@@ -4,7 +4,7 @@ Generic, modular C++20 algorithmic engine for events, decisions, resources and e
 
 ## Status
 
-Phases 0–3 are complete: foundation types, a deterministic synchronous Event System, and generic FIFO/LIFO/priority queues. Later phases (states, resources, decisions, scheduling, execution, monitoring) are still in progress.
+Phases 0–4 are complete: foundation types, a deterministic synchronous Event System, generic FIFO/LIFO/priority queues, and a generic State System with guarded transitions. Later phases (resources, decisions, scheduling, execution, monitoring) are still in progress.
 
 ## Principles
 

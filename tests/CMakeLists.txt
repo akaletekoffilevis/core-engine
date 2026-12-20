@@ -62,6 +62,10 @@ add_executable(core_engine_unit_states_state_machine unit/states_state_machine.c
 target_link_libraries(core_engine_unit_states_state_machine PRIVATE core::engine)
 add_test(NAME states_state_machine COMMAND core_engine_unit_states_state_machine)
 
+add_executable(core_engine_integration_state_workflow integration/state_workflow.cpp)
+target_link_libraries(core_engine_integration_state_workflow PRIVATE core::engine)
+add_test(NAME state_workflow COMMAND core_engine_integration_state_workflow)
+
 add_executable(core_engine_integration_queue_polymorphism integration/queue_polymorphism.cpp)
 target_link_libraries(core_engine_integration_queue_polymorphism PRIVATE core::engine)
 add_test(NAME queue_polymorphism COMMAND core_engine_integration_queue_polymorphism)

@@ -6,7 +6,7 @@ Progressive delivery; each phase produces a testable result.
 - [x] Phase 1 — Foundation: configuration, identifiers, errors, common types
 - [x] Phase 2 — Event System: event intake and dispatch
 - [x] Phase 3 — Queue System: FIFO, LIFO, priority queues
-- [ ] Phase 4 — State System: states and transitions
+- [x] Phase 4 — State System: states and transitions
 - [ ] Phase 5 — Resource System: resources and reservations
 - [ ] Phase 6 — Decision Engine: rules, policies, arbitration
 - [ ] Phase 7 — Scheduling System: ordering and planning
