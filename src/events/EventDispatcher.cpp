@@ -10,7 +10,7 @@ namespace {
 
 class DispatchGuard {
  public:
-  explicit DispatchGuard(bool& flag) noexcept : flag_{flag} {}
+  explicit DispatchGuard(bool& flag) noexcept : flag_{flag} { flag_ = true; }
   ~DispatchGuard() { flag_ = false; }
 
   DispatchGuard(const DispatchGuard&) = delete;

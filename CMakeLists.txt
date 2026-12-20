@@ -30,6 +30,7 @@ target_sources(core_engine
   PRIVATE
     src/application/engine.cpp
     src/configuration/EngineConfiguration.cpp
+    src/events/EventBus.cpp
     src/events/EventDispatcher.cpp
     src/events/EventRegistry.cpp
     src/events/EventType.cpp
