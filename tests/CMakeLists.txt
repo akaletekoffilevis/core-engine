@@ -29,3 +29,7 @@ add_test(NAME foundation_metadata COMMAND core_engine_unit_foundation_metadata)
 add_executable(core_engine_unit_events_event unit/events_event.cpp)
 target_link_libraries(core_engine_unit_events_event PRIVATE core::engine)
 add_test(NAME events_event COMMAND core_engine_unit_events_event)
+
+add_executable(core_engine_unit_events_handlers unit/events_handlers.cpp)
+target_link_libraries(core_engine_unit_events_handlers PRIVATE core::engine)
+add_test(NAME events_handlers COMMAND core_engine_unit_events_handlers)
