@@ -46,6 +46,10 @@ add_executable(core_engine_unit_events_bus unit/events_bus.cpp)
 target_link_libraries(core_engine_unit_events_bus PRIVATE core::engine)
 add_test(NAME events_bus COMMAND core_engine_unit_events_bus)
 
+add_executable(core_engine_unit_queues_fifo unit/queues_fifo.cpp)
+target_link_libraries(core_engine_unit_queues_fifo PRIVATE core::engine)
+add_test(NAME queues_fifo COMMAND core_engine_unit_queues_fifo)
+
 add_executable(core_engine_integration_event_flow integration/event_flow.cpp)
 target_link_libraries(core_engine_integration_event_flow PRIVATE core::engine)
 add_test(NAME event_flow COMMAND core_engine_integration_event_flow)
