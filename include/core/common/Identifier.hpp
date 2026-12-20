@@ -63,6 +63,7 @@ template <typename Tag>
     error = make_error(ErrorCode::Internal, "identifier generator exhausted");
     return Identifier<Tag>{};
   }
+  error = Error{};
   return Identifier<Tag>{value};
 }
 

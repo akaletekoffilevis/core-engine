@@ -10,6 +10,10 @@ add_executable(core_engine_unit_foundation_identifier unit/foundation_identifier
 target_link_libraries(core_engine_unit_foundation_identifier PRIVATE core::engine)
 add_test(NAME foundation_identifier COMMAND core_engine_unit_foundation_identifier)
 
+add_executable(core_engine_unit_foundation_constraints unit/foundation_constraints.cpp)
+target_link_libraries(core_engine_unit_foundation_constraints PRIVATE core::engine)
+add_test(NAME foundation_constraints COMMAND core_engine_unit_foundation_constraints)
+
 add_executable(core_engine_unit_foundation_clock unit/foundation_clock.cpp)
 target_link_libraries(core_engine_unit_foundation_clock PRIVATE core::engine)
 add_test(NAME foundation_clock COMMAND core_engine_unit_foundation_clock)

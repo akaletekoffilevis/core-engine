@@ -4,6 +4,7 @@
 #include "core/common/Metadata.hpp"
 #include "core/common/Result.hpp"
 
+#include <algorithm>
 #include <string>
 #include <utility>
 #include <vector>
@@ -21,6 +22,14 @@ class ConstraintSet {
     if (constraint.key.empty()) {
       return VoidResult::fail(
           make_error(ErrorCode::ValidationFailed, "constraint key must not be empty"));
+    }
+    const auto exists = std::any_of(constraints_.begin(), constraints_.end(),
+                                    [&](const Constraint& current) {
+                                      return current.key == constraint.key;
+                                    });
+    if (exists) {
+      return VoidResult::fail(
+          make_error(ErrorCode::AlreadyExists, "constraint key already exists", constraint.key));
     }
     constraints_.push_back(std::move(constraint));
     return VoidResult::ok({});

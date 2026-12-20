@@ -12,7 +12,7 @@ Identifiers are strongly typed through an empty tag: `Identifier<TaskTag>` and `
 
 ## Configuration
 
-`EngineConfiguration` defaults to synchronous mode with one worker, capacity 1024, no execution timeout, info logging and metrics enabled. `validate` returns a precise `ConfigurationError` with a message/detail. `parse_log_level` is case-insensitive and used by future external configuration loaders.
+`EngineConfiguration` defaults to synchronous mode with one worker, capacity 1024, info logging and metrics enabled. A `max_execution_time` of zero means no timeout; negative values are invalid. `validate` returns a precise `ConfigurationError` with a message/detail. `parse_log_level` is case-insensitive and used by future external configuration loaders.
 
 ## Metadata and constraints
 
