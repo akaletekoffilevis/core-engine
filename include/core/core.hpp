@@ -11,6 +11,7 @@
 #include "core/common/Result.hpp"
 #include "core/configuration/EngineConfiguration.hpp"
 #include "core/events/Event.hpp"
+#include "core/events/EventDispatcher.hpp"
 #include "core/events/EventHandler.hpp"
 #include "core/events/EventRegistry.hpp"
 #include "core/events/EventResult.hpp"

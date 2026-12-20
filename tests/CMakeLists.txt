@@ -37,3 +37,7 @@ add_test(NAME events_handlers COMMAND core_engine_unit_events_handlers)
 add_executable(core_engine_unit_events_registry unit/events_registry.cpp)
 target_link_libraries(core_engine_unit_events_registry PRIVATE core::engine)
 add_test(NAME events_registry COMMAND core_engine_unit_events_registry)
+
+add_executable(core_engine_unit_events_dispatcher unit/events_dispatcher.cpp)
+target_link_libraries(core_engine_unit_events_dispatcher PRIVATE core::engine)
+add_test(NAME events_dispatcher COMMAND core_engine_unit_events_dispatcher)

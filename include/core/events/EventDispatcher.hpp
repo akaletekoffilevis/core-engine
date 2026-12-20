@@ -1,0 +1,22 @@
+#pragma once
+
+#include "core/common/Error.hpp"
+#include "core/common/Result.hpp"
+#include "core/events/Event.hpp"
+#include "core/events/EventRegistry.hpp"
+#include "core/events/EventResult.hpp"
+
+namespace core::events {
+
+class EventDispatcher {
+ public:
+  explicit EventDispatcher(EventRegistry& registry) noexcept;
+
+  [[nodiscard]] Result<EventResult> dispatch(const Event& event);
+
+ private:
+  EventRegistry& registry_;
+  bool dispatching_{false};
+};
+
+} // namespace core::events
