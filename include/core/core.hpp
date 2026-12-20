@@ -13,6 +13,7 @@
 #include "core/events/Event.hpp"
 #include "core/queues/FifoQueue.hpp"
 #include "core/queues/IQueue.hpp"
+#include "core/queues/LifoQueue.hpp"
 #include "core/events/EventBus.hpp"
 #include "core/events/EventDispatcher.hpp"
 #include "core/events/EventHandler.hpp"
