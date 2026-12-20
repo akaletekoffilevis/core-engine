@@ -5,3 +5,7 @@ add_test(NAME smoke COMMAND core_engine_smoke)
 add_executable(core_engine_unit_foundation_errors unit/foundation_errors.cpp)
 target_link_libraries(core_engine_unit_foundation_errors PRIVATE core::engine)
 add_test(NAME foundation_errors COMMAND core_engine_unit_foundation_errors)
+
+add_executable(core_engine_unit_foundation_identifier unit/foundation_identifier.cpp)
+target_link_libraries(core_engine_unit_foundation_identifier PRIVATE core::engine)
+add_test(NAME foundation_identifier COMMAND core_engine_unit_foundation_identifier)
