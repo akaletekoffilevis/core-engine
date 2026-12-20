@@ -4,7 +4,7 @@ Generic, modular C++20 algorithmic engine for events, decisions, resources and e
 
 ## Status
 
-Initial scaffolding (Phase 0 / Foundation). The engine is not usable yet.
+Phases 0–2 are complete: foundation types plus a deterministic, synchronous Event System. Later phases (queues, states, resources, decisions, scheduling, execution, monitoring) are still in progress.
 
 ## Principles
 
