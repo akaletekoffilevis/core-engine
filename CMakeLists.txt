@@ -29,6 +29,7 @@ target_compile_features(core_engine PUBLIC cxx_std_20)
 target_sources(core_engine
   PRIVATE
     src/application/engine.cpp
+    src/infrastructure/Clock.cpp
     src/infrastructure/IdentifierGenerator.cpp
 )
 
