@@ -1,0 +1,11 @@
+﻿name: static-analysis
+on: [push, pull_request]
+jobs:
+  clang-tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: sudo apt-get update && sudo apt-get install -y clang-tidy
+      - run: cmake --preset dev -DCMAKE_CXX_CLANG_TIDY=clang-tidy
+      - run: cmake --build --preset dev

@@ -1,0 +1,13 @@
+﻿name: release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: cmake --preset release
+      - run: cmake --build --preset release
+      - run: cpack --preset release || true

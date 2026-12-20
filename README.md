@@ -1,0 +1,34 @@
+﻿# CORE ENGINE
+
+Generic, modular C++20 algorithmic engine for events, decisions, resources and execution.
+
+## Status
+
+Initial scaffolding (Phase 0 / Foundation). The engine is not usable yet.
+
+## Principles
+
+- A single core, multiple integration surfaces, many independent applications.
+- Domain logic is independent from clients, UI, databases and transport.
+- Public API is separate from internal implementation.
+- Future language bridges (C ABI, Python, C#, Java, JS, Dart, PHP) live outside the core.
+
+## Build
+
+```sh
+cmake --preset dev
+cmake --build --preset dev
+ctest --preset dev
+```
+
+## Layout
+
+- `include/core/` — public C++ API and domain contracts
+- `src/` — internal implementation (by module)
+- `tests/` — unit / integration / concurrency / regression
+- `benchmarks/` — reproducible performance scenarios
+- `examples/` — small, independent usage samples
+- `docs/` — architecture, decisions (ADR), and roadmap
+- `interoperability/` — future C-ABI / bridge contract (no bindings here)
+
+See `docs/REQUIREMENTS.md` for the full specification.
