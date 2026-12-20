@@ -68,15 +68,24 @@ class FifoQueue final : public IQueue<T> {
   [[nodiscard]] std::size_t capacity() const noexcept override { return capacity_; }
 
   [[nodiscard]] std::vector<T> snapshot() const override {
-    std::vector<T> result;
-    result.reserve(items_.size());
-    for (const auto& item : items_) {
-      result.push_back(item);
+    try {
+      std::vector<T> result;
+      result.reserve(items_.size());
+      for (const auto& item : items_) {
+        result.push_back(item);
+      }
+      return result;
+    } catch (...) {
+      return {};
     }
-    return result;
   }
 
-  void clear() noexcept override { items_.clear(); }
+  void clear() noexcept override {
+    try {
+      items_.clear();
+    } catch (...) {
+    }
+  }
 
  private:
   std::size_t capacity_;

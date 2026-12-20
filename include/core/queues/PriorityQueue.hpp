@@ -75,19 +75,26 @@ class PriorityQueue final : public IQueue<T> {
   [[nodiscard]] std::size_t capacity() const noexcept override { return capacity_; }
 
   [[nodiscard]] std::vector<T> snapshot() const override {
-    std::vector<T> result;
-    auto copy = pq_;
-    result.reserve(copy.size());
-    while (!copy.empty()) {
-      result.push_back(copy.top());
-      copy.pop();
+    try {
+      std::vector<T> result;
+      auto copy = pq_;
+      result.reserve(copy.size());
+      while (!copy.empty()) {
+        result.push_back(copy.top());
+        copy.pop();
+      }
+      return result;
+    } catch (...) {
+      return {};
     }
-    return result;
   }
 
   void clear() noexcept override {
-    while (!pq_.empty()) {
-      pq_.pop();
+    try {
+      while (!pq_.empty()) {
+        pq_.pop();
+      }
+    } catch (...) {
     }
   }
 

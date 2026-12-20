@@ -2,6 +2,8 @@
 #include "core/queues/IQueue.hpp"
 
 #include <cassert>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 
 int main() {
@@ -66,4 +68,22 @@ int main() {
   snap.enqueue(3);
   const auto s = snap.snapshot();
   assert((s == std::vector<int>{1, 2, 3}));
+
+  struct ThrowingCopy {
+    int value = 0;
+    ThrowingCopy() = default;
+    ThrowingCopy(const ThrowingCopy&) { throw std::runtime_error{"copy failed"}; }
+    ThrowingCopy(ThrowingCopy&&) = default;
+    ThrowingCopy& operator=(const ThrowingCopy&) = default;
+    ThrowingCopy& operator=(ThrowingCopy&&) = default;
+  };
+
+  FifoQueue<ThrowingCopy> throwing_queue{4};
+  ThrowingCopy item;
+  assert(throwing_queue.enqueue(std::move(item)).has_value());
+  const auto peeked_throwing = throwing_queue.peek();
+  assert(!peeked_throwing.has_value());
+  assert(peeked_throwing.error().code == ErrorCode::Internal);
+  const auto snapshot_throwing = throwing_queue.snapshot();
+  assert(snapshot_throwing.empty());
 }

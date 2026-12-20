@@ -59,6 +59,7 @@ int main() {
   snap.enqueue(1);
   const auto s = snap.snapshot();
   assert(s.size() == 3);
+  assert(s[0] == 7);
 
   snap.clear();
   assert(snap.empty());

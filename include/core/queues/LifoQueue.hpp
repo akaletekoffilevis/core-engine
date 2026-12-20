@@ -67,15 +67,24 @@ class LifoQueue final : public IQueue<T> {
   [[nodiscard]] std::size_t capacity() const noexcept override { return capacity_; }
 
   [[nodiscard]] std::vector<T> snapshot() const override {
-    std::vector<T> result;
-    result.reserve(items_.size());
-    for (auto it = items_.rbegin(); it != items_.rend(); ++it) {
-      result.push_back(*it);
+    try {
+      std::vector<T> result;
+      result.reserve(items_.size());
+      for (auto it = items_.rbegin(); it != items_.rend(); ++it) {
+        result.push_back(*it);
+      }
+      return result;
+    } catch (...) {
+      return {};
     }
-    return result;
   }
 
-  void clear() noexcept override { items_.clear(); }
+  void clear() noexcept override {
+    try {
+      items_.clear();
+    } catch (...) {
+    }
+  }
 
  private:
   std::size_t capacity_;
