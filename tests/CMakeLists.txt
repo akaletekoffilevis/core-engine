@@ -17,3 +17,7 @@ add_test(NAME foundation_clock COMMAND core_engine_unit_foundation_clock)
 add_executable(core_engine_unit_foundation_configuration unit/foundation_configuration.cpp)
 target_link_libraries(core_engine_unit_foundation_configuration PRIVATE core::engine)
 add_test(NAME foundation_configuration COMMAND core_engine_unit_foundation_configuration)
+
+add_executable(core_engine_unit_foundation_metadata unit/foundation_metadata.cpp)
+target_link_libraries(core_engine_unit_foundation_metadata PRIVATE core::engine)
+add_test(NAME foundation_metadata COMMAND core_engine_unit_foundation_metadata)
