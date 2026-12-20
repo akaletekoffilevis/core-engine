@@ -35,12 +35,14 @@ struct TaskTag;
 struct ResourceTag;
 struct DecisionTag;
 struct StateTag;
+struct ReservationTag;
 
 using EventId = Identifier<EventTag>;
 using TaskId = Identifier<TaskTag>;
 using ResourceId = Identifier<ResourceTag>;
 using DecisionId = Identifier<DecisionTag>;
 using StateId = Identifier<StateTag>;
+using ReservationId = Identifier<ReservationTag>;
 
 class IIdGenerator {
  public:
