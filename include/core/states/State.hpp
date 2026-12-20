@@ -85,10 +85,8 @@ class StateMachine {
         return VoidResult::fail(make_error(ErrorCode::NotFound, "unknown initial state"));
       }
       initial_ = id;
-      if (!has_current_) {
-        current_ = id;
-        has_current_ = true;
-      }
+      current_ = id;
+      has_current_ = true;
       return VoidResult::ok({});
     } catch (const std::exception& exception) {
       return VoidResult::fail(
@@ -99,10 +97,17 @@ class StateMachine {
   }
 
   [[nodiscard]] Result<StateId> current() const {
-    if (!has_current_) {
-      return Result<StateId>::fail(make_error(ErrorCode::NotFound, "no current state"));
+    try {
+      if (!has_current_) {
+        return Result<StateId>::fail(make_error(ErrorCode::NotFound, "no current state"));
+      }
+      return Result<StateId>::ok(current_);
+    } catch (const std::exception& exception) {
+      return Result<StateId>::fail(
+          make_error(ErrorCode::Internal, "current failed", exception.what()));
+    } catch (...) {
+      return Result<StateId>::fail(make_error(ErrorCode::Internal, "current failed"));
     }
-    return Result<StateId>::ok(current_);
   }
 
   [[nodiscard]] bool can_transition(StateId to) const {
@@ -127,9 +132,10 @@ class StateMachine {
     if (!has_current_) {
       return VoidResult::fail(make_error(ErrorCode::InvalidState, "no current state"));
     }
-    // find first qualifying transition
-    const Transition* chosen = nullptr;
-    for (const auto& t : transitions_) {
+    // find first qualifying transition (by index, to avoid dangling pointers)
+    std::size_t chosen_index = transitions_.size();
+    for (std::size_t i = 0; i < transitions_.size(); ++i) {
+      const auto& t = transitions_[i];
       if (t.from == current_ && t.to == to) {
         bool allowed = true;
         try {
@@ -143,19 +149,21 @@ class StateMachine {
           return VoidResult::fail(make_error(ErrorCode::Internal, "state guard threw"));
         }
         if (allowed) {
-          chosen = &t;
+          chosen_index = i;
           break;
         }
       }
     }
-    if (chosen == nullptr) {
+    if (chosen_index == transitions_.size()) {
       return VoidResult::fail(
           make_error(ErrorCode::InvalidTransition, "no qualifying transition"));
     }
+    // copy the chosen transition before invoking the action (reentrancy safety)
+    Transition chosen = transitions_[chosen_index];
     // run action
     try {
-      if (chosen->action) {
-        chosen->action();
+      if (chosen.action) {
+        chosen.action();
       }
     } catch (const std::exception& exception) {
       return VoidResult::fail(
@@ -180,11 +188,15 @@ class StateMachine {
   [[nodiscard]] std::size_t transition_count() const noexcept { return transitions_.size(); }
 
   [[nodiscard]] std::optional<State> state(StateId id) const {
-    const auto it = states_.find(id);
-    if (it == states_.end()) {
+    try {
+      const auto it = states_.find(id);
+      if (it == states_.end()) {
+        return std::nullopt;
+      }
+      return it->second;
+    } catch (...) {
       return std::nullopt;
     }
-    return it->second;
   }
 
   void clear() noexcept {

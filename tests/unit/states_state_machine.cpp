@@ -95,11 +95,22 @@ int main() {
   assert(blocked.error().code == ErrorCode::InvalidTransition);
   assert(!action2_ran);
   assert(sm.current().value() == id2);
+  assert(!sm.can_transition(id4));
 
   // guard throwing -> Internal, state unchanged
   auto id5 = make_id<StateTag>(ids, err);
   assert(sm.add_state(id5, "thrown").has_value());
   assert(sm.add_transition(id2, id5, []() -> bool { throw std::runtime_error{"boom"}; }, []() {}).has_value());
+
+  // action throwing -> Internal, state unchanged
+  auto id6 = make_id<StateTag>(ids, err);
+  assert(sm.add_state(id6, "actionthrown").has_value());
+  assert(sm.add_transition(id2, id6, []() { return true; },
+                          []() { throw std::runtime_error{"action boom"}; }).has_value());
+  auto action_thrown = sm.transition(id6);
+  assert(!action_thrown.has_value());
+  assert(action_thrown.error().code == ErrorCode::Internal);
+  assert(sm.current().value() == id2);
   auto thrown = sm.transition(id5);
   assert(!thrown.has_value());
   assert(thrown.error().code == ErrorCode::Internal);

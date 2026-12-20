@@ -11,21 +11,38 @@ int main() {
   const auto idle = make_id<StateTag>(ids, err);
   const auto running = make_id<StateTag>(ids, err);
   const auto done = make_id<StateTag>(ids, err);
+  if (err.code != ErrorCode::None) {
+    std::cerr << "id generation failed\n";
+    return 1;
+  }
 
   StateMachine sm;
-  sm.add_state(idle, "idle");
-  sm.add_state(running, "running");
-  sm.add_state(done, "done");
-  sm.set_initial(idle);
-  sm.add_transition(idle, running, []() { return true; });
-  sm.add_transition(running, done, []() { return true; });
+  if (!sm.add_state(idle, "idle").has_value() ||
+      !sm.add_state(running, "running").has_value() ||
+      !sm.add_state(done, "done").has_value() ||
+      !sm.set_initial(idle).has_value() ||
+      !sm.add_transition(idle, running, []() { return true; }).has_value() ||
+      !sm.add_transition(running, done, []() { return true; }).has_value()) {
+    std::cerr << "state setup failed\n";
+    return 1;
+  }
 
   std::cout << "state: idle\n";
-  sm.transition(running);
+  if (!sm.transition(running).has_value()) {
+    std::cerr << "transition to running failed\n";
+    return 1;
+  }
   std::cout << "state: running\n";
-  sm.transition(done);
+  if (!sm.transition(done).has_value()) {
+    std::cerr << "transition to done failed\n";
+    return 1;
+  }
   std::cout << "state: done\n";
-  sm.reset();
-  std::cout << "reset to initial: " << (sm.current().value() == idle ? "idle" : "?") << '\n';
+  if (!sm.reset().has_value()) {
+    std::cerr << "reset failed\n";
+    return 1;
+  }
+  std::cout << "reset to initial: "
+            << (sm.current().value() == idle ? "idle" : "?") << '\n';
   return 0;
 }
