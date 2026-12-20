@@ -2,8 +2,8 @@
 
 Progressive delivery; each phase produces a testable result.
 
-- [ ] Phase 0 — Architecture: detailed architecture and module contracts
-- [ ] Phase 1 — Foundation: configuration, identifiers, errors, common types
+- [x] Phase 0 — Architecture: detailed architecture and module contracts
+- [x] Phase 1 — Foundation: configuration, identifiers, errors, common types
 - [ ] Phase 2 — Event System: event intake and dispatch
 - [ ] Phase 3 — Queue System: FIFO, LIFO, priority queues
 - [ ] Phase 4 — State System: states and transitions
