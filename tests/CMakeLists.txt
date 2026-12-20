@@ -1,3 +1,7 @@
 ﻿add_executable(core_engine_smoke smoke.cpp)
 target_link_libraries(core_engine_smoke PRIVATE core::engine)
 add_test(NAME smoke COMMAND core_engine_smoke)
+
+add_executable(core_engine_unit_foundation_errors unit/foundation_errors.cpp)
+target_link_libraries(core_engine_unit_foundation_errors PRIVATE core::engine)
+add_test(NAME foundation_errors COMMAND core_engine_unit_foundation_errors)
