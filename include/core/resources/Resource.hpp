@@ -10,7 +10,6 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
-#include <vector>
 
 namespace core::resources {
 
@@ -81,9 +80,11 @@ class ResourceManager {
       if (err.code != ErrorCode::None) {
         return Result<Reservation>::fail(err);
       }
-      it->second.available -= amount;
       Reservation reservation{rid, resource, amount, std::move(holder)};
+      // Insert first (may throw); only then mutate availability, so a
+      // throwing insert leaves available unchanged.
       reservations_.emplace(rid, reservation);
+      it->second.available -= amount;
       return Result<Reservation>::ok(std::move(reservation));
     } catch (const std::exception& exception) {
       return Result<Reservation>::fail(
@@ -106,11 +107,14 @@ class ResourceManager {
           it->second.amount != reservation.amount) {
         return VoidResult::fail(make_error(ErrorCode::AlreadyExists, "reservation mismatch"));
       }
+      // Erase the reservation first (may throw); only then restore
+      // availability, so a throwing erase leaves availability unchanged.
+      const auto amount = it->second.amount;
+      reservations_.erase(it);
       const auto res_it = resources_.find(reservation.resource);
       if (res_it != resources_.end()) {
-        res_it->second.available += it->second.amount;
+        res_it->second.available += amount;
       }
-      reservations_.erase(it);
       released_.insert(reservation.id);
       return VoidResult::ok({});
     } catch (const std::exception& exception) {
@@ -122,27 +126,48 @@ class ResourceManager {
   }
 
   [[nodiscard]] Result<std::size_t> available(ResourceId resource) const {
-    const auto it = resources_.find(resource);
-    if (it == resources_.end()) {
-      return Result<std::size_t>::fail(make_error(ErrorCode::NotFound, "unknown resource"));
+    try {
+      const auto it = resources_.find(resource);
+      if (it == resources_.end()) {
+        return Result<std::size_t>::fail(make_error(ErrorCode::NotFound, "unknown resource"));
+      }
+      return Result<std::size_t>::ok(it->second.available);
+    } catch (const std::exception& exception) {
+      return Result<std::size_t>::fail(
+          make_error(ErrorCode::Internal, "available failed", exception.what()));
+    } catch (...) {
+      return Result<std::size_t>::fail(make_error(ErrorCode::Internal, "available failed"));
     }
-    return Result<std::size_t>::ok(it->second.available);
   }
 
   [[nodiscard]] Result<std::size_t> capacity(ResourceId resource) const {
-    const auto it = resources_.find(resource);
-    if (it == resources_.end()) {
-      return Result<std::size_t>::fail(make_error(ErrorCode::NotFound, "unknown resource"));
+    try {
+      const auto it = resources_.find(resource);
+      if (it == resources_.end()) {
+        return Result<std::size_t>::fail(make_error(ErrorCode::NotFound, "unknown resource"));
+      }
+      return Result<std::size_t>::ok(it->second.capacity);
+    } catch (const std::exception& exception) {
+      return Result<std::size_t>::fail(
+          make_error(ErrorCode::Internal, "capacity failed", exception.what()));
+    } catch (...) {
+      return Result<std::size_t>::fail(make_error(ErrorCode::Internal, "capacity failed"));
     }
-    return Result<std::size_t>::ok(it->second.capacity);
   }
 
   [[nodiscard]] Result<Resource> resource(ResourceId resource) const {
-    const auto it = resources_.find(resource);
-    if (it == resources_.end()) {
-      return Result<Resource>::fail(make_error(ErrorCode::NotFound, "unknown resource"));
+    try {
+      const auto it = resources_.find(resource);
+      if (it == resources_.end()) {
+        return Result<Resource>::fail(make_error(ErrorCode::NotFound, "unknown resource"));
+      }
+      return Result<Resource>::ok(it->second);
+    } catch (const std::exception& exception) {
+      return Result<Resource>::fail(
+          make_error(ErrorCode::Internal, "resource failed", exception.what()));
+    } catch (...) {
+      return Result<Resource>::fail(make_error(ErrorCode::Internal, "resource failed"));
     }
-    return Result<Resource>::ok(it->second);
   }
 
   [[nodiscard]] std::size_t resource_count() const noexcept { return resources_.size(); }
