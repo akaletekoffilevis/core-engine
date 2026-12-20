@@ -12,6 +12,7 @@
 #include "core/configuration/EngineConfiguration.hpp"
 #include "core/events/Event.hpp"
 #include "core/events/EventHandler.hpp"
+#include "core/events/EventRegistry.hpp"
 #include "core/events/EventResult.hpp"
 #include "core/events/EventType.hpp"
 #include "core/version.hpp"
