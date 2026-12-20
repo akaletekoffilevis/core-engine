@@ -5,6 +5,7 @@
 
 #include <cassert>
 #include <memory>
+#include <stdexcept>
 #include <utility>
 
 namespace {
@@ -89,4 +90,30 @@ int main() {
   assert(nested_result.value().failed_count() == 1);
   assert(nested_handler->nested_code == ErrorCode::InvalidState);
   assert(nested_dispatcher.dispatch(event).has_value());
+
+  EventRegistry throwing_registry;
+  bool survivor_called = false;
+  auto throwing_std = std::make_shared<TypedEventHandler<Pulse>>(
+      type, [](const Pulse&) -> VoidResult { throw std::runtime_error{"handler exploded"}; });
+  auto throwing_unknown = std::make_shared<TypedEventHandler<Pulse>>(
+      type, [](const Pulse&) -> VoidResult { throw 7; });
+  auto survivor = std::make_shared<TypedEventHandler<Pulse>>(
+      type, [&](const Pulse&) {
+        survivor_called = true;
+        return VoidResult::ok({});
+      });
+  assert(throwing_registry.subscribe(type, throwing_std).has_value());
+  assert(throwing_registry.subscribe(type, throwing_unknown).has_value());
+  assert(throwing_registry.subscribe(type, survivor).has_value());
+
+  EventDispatcher throwing_dispatcher{throwing_registry};
+  const auto thrown_result = throwing_dispatcher.dispatch(event);
+  assert(thrown_result.has_value());
+  assert(thrown_result.value().handled_count() == 1);
+  assert(thrown_result.value().failed_count() == 2);
+  assert(thrown_result.value().failures()[0].code == ErrorCode::Internal);
+  assert(thrown_result.value().failures()[0].detail == "handler exploded");
+  assert(thrown_result.value().failures()[1].code == ErrorCode::Internal);
+  assert(survivor_called);
+  assert(throwing_dispatcher.dispatch(event).has_value());
 }

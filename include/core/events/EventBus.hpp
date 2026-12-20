@@ -3,6 +3,7 @@
 #include "core/common/Clock.hpp"
 #include "core/common/Identifier.hpp"
 #include "core/common/Metadata.hpp"
+#include "core/common/Error.hpp"
 #include "core/common/Result.hpp"
 #include "core/events/Event.hpp"
 #include "core/events/EventDispatcher.hpp"
@@ -11,6 +12,7 @@
 
 #include <cstddef>
 #include <deque>
+#include <exception>
 #include <utility>
 #include <vector>
 
@@ -26,17 +28,25 @@ class EventBus {
   template <typename T>
   [[nodiscard]] Result<EventId> enqueue(EventType type, T payload, Metadata metadata = {},
                                         EventOrigin origin = {}) {
-    auto event = make_event<T>(std::move(type), clock_, ids_, std::move(payload),
-                               std::move(metadata), std::move(origin));
-    if (!event.has_value()) {
-      return Result<EventId>::fail(event.error());
+    try {
+      auto event = make_event<T>(std::move(type), clock_, ids_, std::move(payload),
+                                 std::move(metadata), std::move(origin));
+      if (!event.has_value()) {
+        return Result<EventId>::fail(event.error());
+      }
+      const auto id = event.value().id();
+      const auto added = enqueue(std::move(event.value()));
+      if (!added.has_value()) {
+        return Result<EventId>::fail(added.error());
+      }
+      return Result<EventId>::ok(id);
+    } catch (const std::exception& exception) {
+      return Result<EventId>::fail(
+          make_error(ErrorCode::Internal, "event enqueue failed", exception.what()));
+    } catch (...) {
+      return Result<EventId>::fail(
+          make_error(ErrorCode::Internal, "event enqueue failed"));
     }
-    const auto id = event.value().id();
-    const auto added = enqueue(std::move(event.value()));
-    if (!added.has_value()) {
-      return Result<EventId>::fail(added.error());
-    }
-    return Result<EventId>::ok(id);
   }
 
   [[nodiscard]] VoidResult enqueue(Event event);

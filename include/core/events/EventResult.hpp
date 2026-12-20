@@ -9,8 +9,6 @@
 
 namespace core::events {
 
-enum class HandlerStatus { Handled, Failed };
-
 class EventResult {
  public:
   [[nodiscard]] static EventResult make(EventId id, std::size_t handled_count,

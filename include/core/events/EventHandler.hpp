@@ -29,6 +29,10 @@ class TypedEventHandler final : public IEventHandler {
   [[nodiscard]] EventType subscribed_type() const noexcept override { return type_; }
 
   [[nodiscard]] VoidResult handle(const Event& event) override {
+    if (!callback_) {
+      return VoidResult::fail(
+          make_error(ErrorCode::InvalidArgument, "event handler callback must not be empty"));
+    }
     const auto* payload = event.payload_as<Payload>();
     if (payload == nullptr) {
       return VoidResult::fail(

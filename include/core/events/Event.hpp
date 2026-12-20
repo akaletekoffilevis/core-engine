@@ -8,6 +8,7 @@
 #include "core/events/EventType.hpp"
 
 #include <any>
+#include <exception>
 #include <string>
 #include <typeinfo>
 #include <utility>
@@ -80,13 +81,21 @@ template <typename Payload>
 [[nodiscard]] Result<Event> make_event(EventType type, IClock& clock, IIdGenerator& ids,
                                        Payload payload, Metadata metadata = {},
                                        EventOrigin origin = {}) {
-  Error error{};
-  const auto id = make_id<EventTag>(ids, error);
-  if (error.code != ErrorCode::None) {
-    return Result<Event>::fail(error);
+  try {
+    Error error{};
+    const auto id = make_id<EventTag>(ids, error);
+    if (error.code != ErrorCode::None) {
+      return Result<Event>::fail(error);
+    }
+    return Event::create(id, std::move(type), clock.now(), std::move(metadata), std::move(origin),
+                         std::any{std::move(payload)});
+  } catch (const std::exception& exception) {
+    return Result<Event>::fail(
+        make_error(ErrorCode::Internal, "event creation failed", exception.what()));
+  } catch (...) {
+    return Result<Event>::fail(
+        make_error(ErrorCode::Internal, "event creation failed"));
   }
-  return Event::create(id, std::move(type), clock.now(), std::move(metadata), std::move(origin),
-                       std::any{std::move(payload)});
 }
 
 } // namespace core::events

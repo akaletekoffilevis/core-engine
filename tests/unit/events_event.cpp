@@ -1,10 +1,17 @@
 #include "core/events/Event.hpp"
 
 #include <cassert>
+#include <stdexcept>
 #include <string>
 
 struct UserCreated {
   std::string name;
+};
+
+struct ThrowingPayload {
+  ThrowingPayload() = default;
+  ThrowingPayload(const ThrowingPayload&) = default;
+  ThrowingPayload(ThrowingPayload&&) { throw std::runtime_error{"payload move failed"}; }
 };
 
 int main() {
@@ -43,4 +50,10 @@ int main() {
                                     EventOrigin{EventSource::Internal, ""});
   assert(!bad_origin.has_value());
   assert(bad_origin.error().code == ErrorCode::ValidationFailed);
+
+  ThrowingPayload throwing_payload;
+  auto creation_failed =
+      make_event<ThrowingPayload>(type.value(), clock, ids, throwing_payload);
+  assert(!creation_failed.has_value());
+  assert(creation_failed.error().code == ErrorCode::Internal);
 }

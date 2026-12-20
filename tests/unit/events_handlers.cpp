@@ -32,6 +32,11 @@ int main() {
   assert(!mismatch.has_value());
   assert(mismatch.error().code == ErrorCode::ValidationFailed);
 
+  TypedEventHandler<Ping> empty_handler{type, {}};
+  const auto empty_result = empty_handler.handle(event);
+  assert(!empty_result.has_value());
+  assert(empty_result.error().code == ErrorCode::InvalidArgument);
+
   auto ok_result = EventResult::make(EventId{9}, 1);
   assert(ok_result.ok());
   assert(ok_result.handled_count() == 1);
