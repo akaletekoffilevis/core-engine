@@ -10,4 +10,6 @@
 #include "core/common/Metadata.hpp"
 #include "core/common/Result.hpp"
 #include "core/configuration/EngineConfiguration.hpp"
+#include "core/events/Event.hpp"
+#include "core/events/EventType.hpp"
 #include "core/version.hpp"

@@ -30,6 +30,7 @@ target_sources(core_engine
   PRIVATE
     src/application/engine.cpp
     src/configuration/EngineConfiguration.cpp
+    src/events/EventType.cpp
     src/infrastructure/Clock.cpp
     src/infrastructure/IdentifierGenerator.cpp
 )
