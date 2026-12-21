@@ -13,7 +13,7 @@ Progressive delivery; each phase produces a testable result.
 - [x] Phase 8 — Execution Engine: execution and task lifecycle
 - [x] Phase 9 — Concurrency: async execution and synchronization
 - [x] Phase 10 — Monitoring: logs, metrics, traceability
-- [ ] Phase 11 — Public API: native API stabilization
+- [x] Phase 11 — Public API: native API stabilization
 - [ ] Phase 12 — Release: documentation, tests, stable version
 
 Out of initial scope (separate evolution): C facade and language bridges.
