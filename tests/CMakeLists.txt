@@ -78,6 +78,10 @@ add_executable(core_engine_unit_execution_executor unit/execution_executor.cpp)
 target_link_libraries(core_engine_unit_execution_executor PRIVATE core::engine)
 add_test(NAME execution_executor COMMAND core_engine_unit_execution_executor)
 
+add_executable(core_engine_unit_concurrency_primitives unit/concurrency_primitives.cpp)
+target_link_libraries(core_engine_unit_concurrency_primitives PRIVATE core::engine)
+add_test(NAME concurrency_primitives COMMAND core_engine_unit_concurrency_primitives)
+
 add_executable(core_engine_integration_execution_run integration/execution_run.cpp)
 target_link_libraries(core_engine_integration_execution_run PRIVATE core::engine)
 add_test(NAME execution_run COMMAND core_engine_integration_execution_run)
