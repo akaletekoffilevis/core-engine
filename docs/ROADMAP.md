@@ -8,7 +8,7 @@ Progressive delivery; each phase produces a testable result.
 - [x] Phase 3 — Queue System: FIFO, LIFO, priority queues
 - [x] Phase 4 — State System: states and transitions
 - [x] Phase 5 — Resource System: resources and reservations
-- [ ] Phase 6 — Decision Engine: rules, policies, arbitration
+- [x] Phase 6 — Decision Engine: rules, policies, arbitration
 - [ ] Phase 7 — Scheduling System: ordering and planning
 - [ ] Phase 8 — Execution Engine: execution and task lifecycle
 - [ ] Phase 9 — Concurrency: async execution and synchronization
