@@ -34,4 +34,4 @@
 ## ABI
 
 - The C++ ABI is not guaranteed across compiler versions; rebuild against the same toolchain.
-- Future C ABI and language bridges live outside the core (`interoperability/`).
+- A stable C ABI facade is provided under `interoperability/c/` (header `core_engine/core_engine.h`, CMake target `core::engine_c`). It exposes only C primitives/pointers and no C++ types; its ABI is versioned by `CORE_ENGINE_C_ABI_VERSION`. Language bridges live outside the core and should bind to this facade, not to C++ internals.

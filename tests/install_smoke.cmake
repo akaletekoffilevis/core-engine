@@ -56,8 +56,11 @@ endif()
 if(NOT EXISTS "${INSTALL_DIR}/include/core/core.hpp")
   message(FATAL_ERROR "umbrella header not installed")
 endif()
+if(NOT EXISTS "${INSTALL_DIR}/include/core_engine/core_engine.h")
+  message(FATAL_ERROR "C ABI header not installed")
+endif()
 
-# Verify a downstream consumer can configure, build, and link.
+# Verify a downstream C++ consumer can configure, build, and link.
 list(GET _config 0 _config_file)
 get_filename_component(_config_dir "${_config_file}" DIRECTORY)
 set(CONSUMER_DIR "${BUILD_DIR}/consumer")
@@ -98,6 +101,46 @@ execute_process(
 )
 if(NOT c_build_result EQUAL 0)
   message(FATAL_ERROR "consumer build failed:\n${c_build_out}\n${c_build_err}")
+endif()
+
+# Verify a downstream C consumer can link the C ABI facade.
+set(C_CONSUMER_DIR "${BUILD_DIR}/c_consumer")
+file(MAKE_DIRECTORY "${C_CONSUMER_DIR}")
+file(WRITE "${C_CONSUMER_DIR}/CMakeLists.txt"
+  "cmake_minimum_required(VERSION 3.20)\n"
+  "project(c_consumer LANGUAGES C)\n"
+  "find_package(core_engine REQUIRED CONFIG)\n"
+  "add_executable(c_consumer main.c)\n"
+  "target_link_libraries(c_consumer PRIVATE core::engine_c)\n")
+file(WRITE "${C_CONSUMER_DIR}/main.c"
+  "#include \"core_engine/core_engine.h\"\n"
+  "#include <string.h>\n"
+  "int main(void) {\n"
+  "  if (core_engine_abi_version() != 1u) return 1;\n"
+  "  if (strcmp(core_engine_version_string(), \"0.1.0\") != 0) return 2;\n"
+  "  return 0;\n"
+  "}\n")
+
+execute_process(
+  COMMAND "${CMAKE_COMMAND}" -S "${C_CONSUMER_DIR}" -B "${C_CONSUMER_DIR}/build"
+          "-Dcore_engine_DIR=${_config_dir}"
+          -DCMAKE_BUILD_TYPE=Debug
+  RESULT_VARIABLE c2_cfg_result
+  OUTPUT_VARIABLE c2_cfg_out
+  ERROR_VARIABLE c2_cfg_err
+)
+if(NOT c2_cfg_result EQUAL 0)
+  message(FATAL_ERROR "C consumer configure failed:\n${c2_cfg_out}\n${c2_cfg_err}")
+endif()
+
+execute_process(
+  COMMAND "${CMAKE_COMMAND}" --build "${C_CONSUMER_DIR}/build" --config Debug
+  RESULT_VARIABLE c2_build_result
+  OUTPUT_VARIABLE c2_build_out
+  ERROR_VARIABLE c2_build_err
+)
+if(NOT c2_build_result EQUAL 0)
+  message(FATAL_ERROR "C consumer build failed:\n${c2_build_out}\n${c2_build_err}")
 endif()
 
 message(STATUS "install smoke: OK")
