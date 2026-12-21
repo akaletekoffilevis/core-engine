@@ -66,6 +66,10 @@ add_executable(core_engine_unit_monitoring_monitoring unit/monitoring_monitoring
 target_link_libraries(core_engine_unit_monitoring_monitoring PRIVATE core::engine)
 add_test(NAME monitoring_monitoring COMMAND core_engine_unit_monitoring_monitoring)
 
+add_executable(core_engine_integration_monitoring_flow integration/monitoring_flow.cpp)
+target_link_libraries(core_engine_integration_monitoring_flow PRIVATE core::engine)
+add_test(NAME monitoring_flow COMMAND core_engine_integration_monitoring_flow)
+
 add_executable(core_engine_unit_scheduling_scheduler unit/scheduling_scheduler.cpp)
 target_link_libraries(core_engine_unit_scheduling_scheduler PRIVATE core::engine)
 add_test(NAME scheduling_scheduler COMMAND core_engine_unit_scheduling_scheduler)
