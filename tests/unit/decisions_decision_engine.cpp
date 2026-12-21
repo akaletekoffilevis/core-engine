@@ -107,6 +107,45 @@ int main() {
   assert(!tm.has_value());
   assert(tm.error().code == ErrorCode::NotFound);
 
+  // tie-break: equal priority -> registration order (FirstMatch)
+  DecisionEngine tie_engine{ids};
+  auto t1 = make_id<DecisionTag>(ids, err);
+  auto t2 = make_id<DecisionTag>(ids, err);
+  assert(err.code == ErrorCode::None);
+  Rule ta{t1, "first", 5, [](const DecisionContext&) { return true; }, "A", 1};
+  Rule tb{t2, "second", 5, [](const DecisionContext&) { return true; }, "B", 1};
+  assert(tie_engine.add_rule(ta).has_value());
+  assert(tie_engine.add_rule(tb).has_value());
+  const auto tie_fm = tie_engine.decide(empty_ctx, DecisionPolicy::FirstMatch);
+  assert(tie_fm.has_value());
+  assert(tie_fm.value().outcome == "A");
+
+  // tie-break: equal score+priority -> registration order (HighestScore)
+  const auto tie_hs = tie_engine.decide(empty_ctx, DecisionPolicy::HighestScore);
+  assert(tie_hs.has_value());
+  assert(tie_hs.value().outcome == "A");
+
+  // decide_all: empty when no matches
+  DecisionEngine none_engine{ids};
+  auto tn = make_id<DecisionTag>(ids, err);
+  Rule never{tn, "never", 1, [](const DecisionContext&) { return false; }, "never", 1};
+  assert(none_engine.add_rule(never).has_value());
+  const auto none_all = none_engine.decide_all(empty_ctx);
+  assert(none_all.has_value());
+  assert(none_all.value().empty());
+
+  // decide_all: excludes throwing condition
+  DecisionEngine throw_all_engine{ids};
+  auto tthrow = make_id<DecisionTag>(ids, err);
+  Rule throwing_all{tthrow, "throwing", 1, [](const DecisionContext&) -> bool { throw std::runtime_error{"x"}; }, "boom", 1};
+  Rule ok_all{make_id<DecisionTag>(ids, err), "ok", 1, [](const DecisionContext&) { return true; }, "ok", 1};
+  assert(throw_all_engine.add_rule(throwing_all).has_value());
+  assert(throw_all_engine.add_rule(ok_all).has_value());
+  const auto ta_all = throw_all_engine.decide_all(empty_ctx);
+  assert(ta_all.has_value());
+  assert(ta_all.value().size() == 1);
+  assert(ta_all.value()[0].outcome == "ok");
+
   engine.clear();
   assert(engine.rule_count() == 0);
 }

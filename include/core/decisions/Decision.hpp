@@ -5,6 +5,7 @@
 #include "core/common/Metadata.hpp"
 #include "core/common/Result.hpp"
 
+#include <algorithm>
 #include <cstddef>
 #include <exception>
 #include <functional>
@@ -180,27 +181,20 @@ class DecisionEngine {
           matches.push_back(Match{i, &rule});
         }
       }
-      // sort by priority desc, registration index asc
-      // stable sort
-      std::vector<std::size_t> order(matches.size());
-      for (std::size_t i = 0; i < matches.size(); ++i) order[i] = i;
-      // simple selection sort by (priority desc, index asc)
-      for (std::size_t i = 0; i < order.size(); ++i) {
-        for (std::size_t j = i + 1; j < order.size(); ++j) {
-          const auto& a = *matches[order[i]].rule;
-          const auto& b = *matches[order[j]].rule;
-          bool b_first = false;
-          if (b.priority > a.priority) b_first = true;
-          else if (b.priority == a.priority && matches[order[j]].index < matches[order[i]].index)
-            b_first = true;
-          if (b_first) std::swap(order[i], order[j]);
+      // sort by priority desc, then registration index asc
+      std::sort(matches.begin(), matches.end(), [](const Match& a, const Match& b) {
+        if (a.rule->priority != b.rule->priority) {
+          return a.rule->priority > b.rule->priority;
         }
-      }
-      for (std::size_t k = 0; k < order.size(); ++k) {
-        const auto& rule = *matches[order[k]].rule;
+        return a.index < b.index;
+      });
+      for (std::size_t k = 0; k < matches.size(); ++k) {
+        const auto& rule = *matches[k].rule;
         Error err{};
         const auto did = make_id<DecisionTag>(ids_, err);
-        if (err.code != ErrorCode::None) continue;
+        if (err.code != ErrorCode::None) {
+          return Result<std::vector<Decision>>::fail(err);
+        }
         result.push_back(Decision{did, rule.outcome, rule.score, rule.name, rule.id});
       }
       return Result<std::vector<Decision>>::ok(std::move(result));
