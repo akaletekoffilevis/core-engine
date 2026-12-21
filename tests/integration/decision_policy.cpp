@@ -27,7 +27,8 @@ int main() {
   assert(engine.add_rule(low).has_value());
 
   DecisionContext ctx{};
-  ctx.facts.set("allow", "yes");
+  const auto set_ok = ctx.facts.set("allow", "yes");
+  if (!set_ok.has_value()) return 1;
 
   // FirstMatch picks highest priority
   const auto fm = engine.decide(ctx, DecisionPolicy::FirstMatch);

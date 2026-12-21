@@ -13,6 +13,12 @@
 - Module headers: `#include "core/<module>/<Header>.hpp"` (e.g. `core/events/Event.hpp`).
 - Version: `#include "core/version.hpp"`.
 
+## Version and feature checks
+
+- `CORE_ENGINE_VERSION_MAJOR` / `MINOR` / `PATCH` / `CORE_ENGINE_VERSION_STRING` expose the compiled version.
+- `core::version()` returns the same version at runtime.
+- `CORE_ENGINE_HAS_PUBLIC_API` is defined as `1` for compile-time feature checks.
+
 ## Visibility and linkage
 
 - Only static builds are supported in 0.1.0 (`CORE_ENGINE_BUILD_SHARED` is reserved for a future release).
