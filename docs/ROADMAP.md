@@ -9,7 +9,7 @@ Progressive delivery; each phase produces a testable result.
 - [x] Phase 4 — State System: states and transitions
 - [x] Phase 5 — Resource System: resources and reservations
 - [x] Phase 6 — Decision Engine: rules, policies, arbitration
-- [ ] Phase 7 — Scheduling System: ordering and planning
+- [x] Phase 7 — Scheduling System: ordering and planning
 - [ ] Phase 8 — Execution Engine: execution and task lifecycle
 - [ ] Phase 9 — Concurrency: async execution and synchronization
 - [ ] Phase 10 — Monitoring: logs, metrics, traceability
