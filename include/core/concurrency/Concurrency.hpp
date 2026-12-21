@@ -12,9 +12,11 @@
 #include <functional>
 #include <future>
 #include <latch>
+#include <memory>
 #include <mutex>
 #include <semaphore>
 #include <shared_mutex>
+#include <stdexcept>
 #include <thread>
 #include <utility>
 #include <vector>
@@ -27,10 +29,19 @@ class ThreadPool {
  public:
   explicit ThreadPool(std::size_t workers = 1) {
     if (workers == 0) workers = 1;
-    workers_.reserve(workers);
-    for (std::size_t i = 0; i < workers; ++i) {
-      workers_.emplace_back([this]() { worker_loop(); });
+    std::vector<std::thread> tmp;
+    tmp.reserve(workers);
+    try {
+      for (std::size_t i = 0; i < workers; ++i) {
+        tmp.emplace_back([this]() { worker_loop(); });
+      }
+    } catch (...) {
+      for (auto& t : tmp) {
+        if (t.joinable()) t.join();
+      }
+      throw;
     }
+    workers_ = std::move(tmp);
   }
 
   ~ThreadPool() {
@@ -107,7 +118,10 @@ class AsyncExecutor {
     auto id_result = executor_.submit(std::move(executable));
     if (!id_result.has_value()) {
       std::promise<core::Result<core::execution::ExecutionRecord>> p;
-      p.set_value(core::Result<core::execution::ExecutionRecord>::fail(id_result.error()));
+      try {
+        p.set_value(core::Result<core::execution::ExecutionRecord>::fail(id_result.error()));
+      } catch (...) {
+      }
       return p.get_future();
     }
     core::ExecutionId id = id_result.value();
@@ -157,11 +171,9 @@ class AtomicCounter {
  public:
   explicit AtomicCounter(std::size_t initial = 0) noexcept : value_{initial} {}
 
-  void increment() noexcept { value_.fetch_add(1, std::memory_order_relaxed); }
-  void decrement() noexcept { value_.fetch_sub(1, std::memory_order_relaxed); }
-  [[nodiscard]] std::size_t load() const noexcept {
-    return value_.load(std::memory_order_relaxed);
-  }
+  void increment() noexcept { value_.fetch_add(1); }
+  void decrement() noexcept { value_.fetch_sub(1); }
+  [[nodiscard]] std::size_t load() const noexcept { return value_.load(); }
 
  private:
   std::atomic<std::size_t> value_;

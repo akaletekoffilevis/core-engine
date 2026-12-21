@@ -17,7 +17,8 @@ The concurrency module lives in `include/core/concurrency/`. It is header-only a
 ## Semantics
 
 - `ThreadPool` with 1 worker runs tasks sequentially (deterministic tests).
-- `AsyncExecutor::submit_async` returns a future resolving to the execution record.
+- `AsyncExecutor::submit_async` returns a future resolving to the execution record. The returned future captures references to the `Executor` and `ThreadPool`; both must outlive the future (and `.get()`).
+- `AsyncExecutor` is not safe for concurrent `submit_async` calls because `Executor`/`IIdGenerator` are not thread-safe.
 - Primitives follow STL semantics; construction may throw `std::system_error`.
 - Single-threaded components of the core remain non-thread-safe; concurrency primitives are provided for client use and future phases.
 - No exceptions cross the engine's `Result`-based APIs; sync primitives follow STL rules.
