@@ -9,6 +9,9 @@ file(MAKE_DIRECTORY "${BUILD_DIR}")
 execute_process(
   COMMAND "${CMAKE_COMMAND}" -S "${SOURCE_DIR}" -B "${BUILD_DIR}"
           "-DCMAKE_INSTALL_PREFIX=${INSTALL_DIR}"
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCORE_ENGINE_BUILD_TESTS=OFF
+          -DCORE_ENGINE_BUILD_EXAMPLES=OFF
   RESULT_VARIABLE cfg_result
   OUTPUT_VARIABLE cfg_out
   ERROR_VARIABLE cfg_err
@@ -37,21 +40,21 @@ if(NOT install_result EQUAL 0)
   message(FATAL_ERROR "install failed:\n${install_out}\n${install_err}")
 endif()
 
-# Verify installed files
-if(NOT EXISTS "${INSTALL_DIR}/include/core/core.hpp")
-  message(FATAL_ERROR "umbrella header not installed")
+# Verify installed files (libdir-agnostic)
+file(GLOB_RECURSE _targets "${INSTALL_DIR}/*core_engineTargets.cmake")
+if(NOT _targets)
+  message(FATAL_ERROR "exported targets not installed")
 endif()
-if(NOT EXISTS "${INSTALL_DIR}/lib/cmake/core_engine/core_engineTargets.cmake")
-  # try alternate libdir
-  if(NOT EXISTS "${INSTALL_DIR}/lib/cmake/core_engine/core_engineTargets.cmake")
-    message(FATAL_ERROR "exported targets not installed")
-  endif()
-endif()
-if(NOT EXISTS "${INSTALL_DIR}/lib/cmake/core_engine/core_engineConfig.cmake")
+file(GLOB_RECURSE _config "${INSTALL_DIR}/*core_engineConfig.cmake")
+if(NOT _config)
   message(FATAL_ERROR "package config not installed")
 endif()
-if(NOT EXISTS "${INSTALL_DIR}/lib/cmake/core_engine/core_engineConfigVersion.cmake")
+file(GLOB_RECURSE _version "${INSTALL_DIR}/*core_engineConfigVersion.cmake")
+if(NOT _version)
   message(FATAL_ERROR "package version file not installed")
+endif()
+if(NOT EXISTS "${INSTALL_DIR}/include/core/core.hpp")
+  message(FATAL_ERROR "umbrella header not installed")
 endif()
 
 message(STATUS "install smoke: OK")

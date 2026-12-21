@@ -13,18 +13,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(CORE_ENGINE_BUILD_TESTS "Build tests" ON)
 option(CORE_ENGINE_BUILD_BENCHMARKS "Build benchmarks" OFF)
 option(CORE_ENGINE_BUILD_EXAMPLES "Build examples" ON)
-option(CORE_ENGINE_BUILD_SHARED "Build shared library (not yet supported in 0.1.0)" OFF)
-if(CORE_ENGINE_BUILD_SHARED)
-  message(FATAL_ERROR "Shared library builds are not yet supported in 0.1.0: no public symbols are exported. Use the default static build.")
-endif()
 
-if(CORE_ENGINE_BUILD_SHARED)
-  add_library(core_engine SHARED)
-  target_compile_definitions(core_engine PRIVATE CORE_ENGINE_SHARED CORE_ENGINE_BUILDING)
-  target_compile_definitions(core_engine INTERFACE CORE_ENGINE_SHARED)
-else()
-  add_library(core_engine STATIC)
-endif()
+# Only static builds are supported in 0.1.0. Shared-library support (with
+# exported symbols) is deferred to a later phase.
+add_library(core_engine STATIC)
 add_library(core::engine ALIAS core_engine)
 
 target_include_directories(core_engine

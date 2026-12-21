@@ -133,3 +133,5 @@ add_test(NAME queue_polymorphism COMMAND core_engine_integration_queue_polymorph
 add_executable(core_engine_integration_event_flow integration/event_flow.cpp)
 target_link_libraries(core_engine_integration_event_flow PRIVATE core::engine)
 add_test(NAME event_flow COMMAND core_engine_integration_event_flow)
+
+add_test(NAME install_smoke COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_SOURCE_DIR}/install_smoke.cmake)

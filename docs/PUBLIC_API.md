@@ -15,9 +15,9 @@
 
 ## Visibility and linkage
 
-- Default build is static (`CORE_ENGINE_BUILD_SHARED=OFF`).
-- Shared builds define `CORE_ENGINE_SHARED` and `CORE_ENGINE_BUILDING` (when building the library) so `CORE_ENGINE_API` expands to `dllexport`/`dllimport`.
-- `CORE_ENGINE_API` is empty in static builds.
+- Only static builds are supported in 0.1.0 (`CORE_ENGINE_BUILD_SHARED` is reserved for a future release).
+- `CORE_ENGINE_API` is empty in the supported static configuration.
+- Shared-library support (with exported symbols) is deferred to a later phase.
 
 ## Thread safety
 
