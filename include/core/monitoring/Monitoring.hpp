@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <exception>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -35,17 +36,31 @@ class InMemoryLogger final : public ILogger {
   explicit InMemoryLogger(IClock& clock) noexcept : clock_{clock} {}
 
   void log(LogLevel level, const std::string& message, const Metadata& context) override {
-    LogEntry entry;
-    entry.timestamp = clock_.now();
-    entry.level = level;
-    entry.message = message;
-    entry.context = context;
-    entries_.push_back(std::move(entry));
+    try {
+      LogEntry entry;
+      entry.timestamp = clock_.now();
+      entry.level = level;
+      entry.message = message;
+      entry.context = context;
+      entries_.push_back(std::move(entry));
+    } catch (...) {
+    }
   }
 
-  [[nodiscard]] std::vector<LogEntry> entries() const override { return entries_; }
+  [[nodiscard]] std::vector<LogEntry> entries() const override {
+    try {
+      return entries_;
+    } catch (...) {
+      return {};
+    }
+  }
 
-  void clear() noexcept { entries_.clear(); }
+  void clear() noexcept {
+    try {
+      entries_.clear();
+    } catch (...) {
+    }
+  }
 
  private:
   IClock& clock_;
@@ -57,89 +72,127 @@ class MetricsCollector {
   explicit MetricsCollector(IClock& clock) noexcept : clock_{clock} {}
 
   void increment_counter(const std::string& name, std::int64_t delta = 1) {
-    counters_[name] += delta;
+    try {
+      counters_[name] += delta;
+    } catch (...) {
+    }
   }
 
-  void set_gauge(const std::string& name, double value) { gauges_[name] = value; }
+  void set_gauge(const std::string& name, double value) {
+    try {
+      gauges_[name] = value;
+    } catch (...) {
+    }
+  }
 
   void record_histogram(const std::string& name, double value) {
-    histograms_[name].push_back(value);
+    try {
+      histograms_[name].push_back(value);
+    } catch (...) {
+    }
   }
 
   void record_duration(const std::string& name, Timestamp duration) {
-    durations_[name].push_back(duration);
+    try {
+      durations_[name].push_back(duration);
+    } catch (...) {
+    }
   }
 
   [[nodiscard]] TimerHandle start_timer(const std::string& name) {
-    TimerHandle handle = next_handle_++;
-    if (next_handle_ == 0) next_handle_ = 1;
-    active_timers_.emplace_back(handle, name, clock_now_());
-    // store clock reference? We need clock. Use a stored clock pointer.
-    return handle;
+    try {
+      TimerHandle handle = next_handle_++;
+      if (next_handle_ == 0) next_handle_ = 1;
+      ActiveTimer timer;
+      timer.handle = handle;
+      timer.name = name;
+      timer.start = clock_.now();
+      active_timers_.push_back(std::move(timer));
+      return handle;
+    } catch (...) {
+      return 0;
+    }
   }
 
   void stop_timer(TimerHandle handle) {
-    for (auto it = active_timers_.begin(); it != active_timers_.end(); ++it) {
-      if (it->handle == handle) {
-        auto elapsed = clock_now_() - it->start;
-        record_duration(it->name, elapsed);
-        active_timers_.erase(it);
-        return;
+    try {
+      for (auto it = active_timers_.begin(); it != active_timers_.end(); ++it) {
+        if (it->handle == handle) {
+          auto elapsed = clock_.now() - it->start;
+          if (elapsed < Timestamp{0}) elapsed = Timestamp{0};
+          record_duration(it->name, elapsed);
+          active_timers_.erase(it);
+          return;
+        }
       }
+    } catch (...) {
     }
   }
 
   [[nodiscard]] std::int64_t counter(const std::string& name) const {
-    const auto it = counters_.find(name);
-    return it == counters_.end() ? 0 : it->second;
+    try {
+      const auto it = counters_.find(name);
+      return it == counters_.end() ? 0 : it->second;
+    } catch (...) {
+      return 0;
+    }
   }
 
   [[nodiscard]] double gauge(const std::string& name) const {
-    const auto it = gauges_.find(name);
-    return it == gauges_.end() ? 0.0 : it->second;
+    try {
+      const auto it = gauges_.find(name);
+      return it == gauges_.end() ? 0.0 : it->second;
+    } catch (...) {
+      return 0.0;
+    }
   }
 
   [[nodiscard]] std::vector<double> histogram(const std::string& name) const {
-    const auto it = histograms_.find(name);
-    if (it == histograms_.end()) return {};
-    return it->second;
+    try {
+      const auto it = histograms_.find(name);
+      if (it == histograms_.end()) return {};
+      return it->second;
+    } catch (...) {
+      return {};
+    }
   }
 
   [[nodiscard]] std::vector<Timestamp> durations(const std::string& name) const {
-    const auto it = durations_.find(name);
-    if (it == durations_.end()) return {};
-    return it->second;
+    try {
+      const auto it = durations_.find(name);
+      if (it == durations_.end()) return {};
+      return it->second;
+    } catch (...) {
+      return {};
+    }
   }
 
   void clear() noexcept {
-    counters_.clear();
-    gauges_.clear();
-    histograms_.clear();
-    durations_.clear();
-    active_timers_.clear();
+    try {
+      counters_.clear();
+      gauges_.clear();
+      histograms_.clear();
+      durations_.clear();
+      active_timers_.clear();
+      next_handle_ = 1;
+    } catch (...) {
+    }
   }
 
  private:
   struct ActiveTimer {
-    TimerHandle handle;
+    TimerHandle handle{0};
     std::string name;
-    Timestamp start;
+    Timestamp start{};
   };
 
-  // MetricsCollector needs a clock for timers. We'll store a pointer set via a friend or constructor.
-  // To keep it simple, use a default clock? Better: require IClock& in constructor.
-  // Rework: constructor takes IClock&.
-
+  IClock& clock_;
   std::unordered_map<std::string, std::int64_t> counters_;
   std::unordered_map<std::string, double> gauges_;
   std::unordered_map<std::string, std::vector<double>> histograms_;
   std::unordered_map<std::string, std::vector<Timestamp>> durations_;
   std::vector<ActiveTimer> active_timers_;
   TimerHandle next_handle_{1};
-  IClock& clock_;
-  Timestamp clock_now_() const { return clock_.now(); }
-
-  // friend removed
 };
 
 struct Span {
@@ -165,24 +218,46 @@ class InMemoryTracer final : public ITracer {
   explicit InMemoryTracer(IClock& clock) noexcept : clock_{clock} {}
 
   Span start_span(const std::string& name, std::uint64_t parent = 0) override {
-    Span span;
-    span.id = next_id_++;
-    span.parent = parent;
-    span.name = name;
-    span.start = clock_.now();
-    span.ended = false;
-    return span;
+    try {
+      Span span;
+      span.id = next_id_++;
+      if (next_id_ == 0) next_id_ = 1;
+      span.parent = parent;
+      span.name = name;
+      span.start = clock_.now();
+      span.ended = false;
+      return span;
+    } catch (...) {
+      Span span;
+      return span;
+    }
   }
 
   void end_span(Span& span) override {
-    span.end = clock_.now();
-    span.ended = true;
-    spans_.push_back(span);
+    try {
+      if (span.ended) return;
+      span.end = clock_.now();
+      span.ended = true;
+      spans_.push_back(span);
+    } catch (...) {
+    }
   }
 
-  [[nodiscard]] std::vector<Span> spans() const override { return spans_; }
+  [[nodiscard]] std::vector<Span> spans() const override {
+    try {
+      return spans_;
+    } catch (...) {
+      return {};
+    }
+  }
 
-  void clear() noexcept { spans_.clear(); }
+  void clear() noexcept {
+    try {
+      spans_.clear();
+      next_id_ = 1;
+    } catch (...) {
+    }
+  }
 
  private:
   IClock& clock_;
@@ -202,13 +277,13 @@ class MonitoringHub {
   [[nodiscard]] MetricsCollector& metrics() noexcept { return metrics_; }
   [[nodiscard]] InMemoryTracer& tracer() noexcept { return tracer_; }
 
-  // MetricsCollector is non-copyable/non-movable (holds IClock&), so
-  // MonitoringHub is too.
-
   void clear() noexcept {
-    logger_.clear();
-    metrics_.clear();
-    tracer_.clear();
+    try {
+      logger_.clear();
+      metrics_.clear();
+      tracer_.clear();
+    } catch (...) {
+    }
   }
 
  private:
