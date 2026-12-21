@@ -18,6 +18,7 @@
 #include "core/concurrency/Concurrency.hpp"
 #include "core/decisions/Decision.hpp"
 #include "core/execution/Execution.hpp"
+#include "core/monitoring/Monitoring.hpp"
 #include "core/resources/Resource.hpp"
 #include "core/scheduling/Scheduler.hpp"
 #include "core/states/State.hpp"
