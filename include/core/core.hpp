@@ -17,6 +17,7 @@
 #include "core/queues/PriorityQueue.hpp"
 #include "core/decisions/Decision.hpp"
 #include "core/resources/Resource.hpp"
+#include "core/scheduling/Scheduler.hpp"
 #include "core/states/State.hpp"
 #include "core/events/EventBus.hpp"
 #include "core/events/EventDispatcher.hpp"

@@ -62,6 +62,10 @@ add_executable(core_engine_unit_states_state_machine unit/states_state_machine.c
 target_link_libraries(core_engine_unit_states_state_machine PRIVATE core::engine)
 add_test(NAME states_state_machine COMMAND core_engine_unit_states_state_machine)
 
+add_executable(core_engine_unit_scheduling_scheduler unit/scheduling_scheduler.cpp)
+target_link_libraries(core_engine_unit_scheduling_scheduler PRIVATE core::engine)
+add_test(NAME scheduling_scheduler COMMAND core_engine_unit_scheduling_scheduler)
+
 add_executable(core_engine_unit_decisions_decision_engine unit/decisions_decision_engine.cpp)
 target_link_libraries(core_engine_unit_decisions_decision_engine PRIVATE core::engine)
 add_test(NAME decisions_decision_engine COMMAND core_engine_unit_decisions_decision_engine)
