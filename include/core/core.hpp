@@ -15,6 +15,7 @@
 #include "core/queues/IQueue.hpp"
 #include "core/queues/LifoQueue.hpp"
 #include "core/queues/PriorityQueue.hpp"
+#include "core/decisions/Decision.hpp"
 #include "core/resources/Resource.hpp"
 #include "core/states/State.hpp"
 #include "core/events/EventBus.hpp"
