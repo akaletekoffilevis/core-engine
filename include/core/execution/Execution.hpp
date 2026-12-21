@@ -28,8 +28,15 @@ struct ExecutionRecord {
 
 using Executable = std::function<Result<std::any>()>;
 
+// Executor is non-copyable and non-movable because it holds references to
+// an IClock and an IIdGenerator.
 class Executor {
  public:
+  Executor(const Executor&) = delete;
+  Executor& operator=(const Executor&) = delete;
+  Executor(Executor&&) = delete;
+  Executor& operator=(Executor&&) = delete;
+
   explicit Executor(IClock& clock, IIdGenerator& ids) noexcept : clock_{clock}, ids_{ids} {}
 
   [[nodiscard]] Result<ExecutionId> submit(Executable executable) {
@@ -43,12 +50,19 @@ class Executor {
       if (err.code != ErrorCode::None) {
         return Result<ExecutionId>::fail(err);
       }
-      ExecutionRecord record;
-      record.id = id;
-      record.status = ExecutionStatus::Pending;
-      record.started_at = clock_.now();
-      records_.emplace(id, std::move(record));
+      // Insert executable first, then record, with rollback so a
+      // throwing insert cannot leave an orphaned record.
       executables_.emplace(id, std::move(executable));
+      try {
+        ExecutionRecord record;
+        record.id = id;
+        record.status = ExecutionStatus::Pending;
+        record.started_at = clock_.now();
+        records_.emplace(id, std::move(record));
+      } catch (...) {
+        executables_.erase(id);
+        throw;
+      }
       return Result<ExecutionId>::ok(id);
     } catch (const std::exception& exception) {
       return Result<ExecutionId>::fail(
@@ -59,47 +73,87 @@ class Executor {
   }
 
   [[nodiscard]] Result<ExecutionRecord> run_one() {
+    ExecutionId target{};
+    bool has_target = false;
     try {
-      // find first pending
-      ExecutionId target{};
+      // find pending task with smallest id (deterministic)
       for (const auto& [id, rec] : records_) {
         if (rec.status == ExecutionStatus::Pending) {
-          target = id;
-          break;
+          if (!has_target || id.value < target.value) {
+            target = id;
+            has_target = true;
+          }
         }
       }
-      if (!static_cast<bool>(target)) {
+      if (!has_target) {
         return Result<ExecutionRecord>::fail(make_error(ErrorCode::NotFound, "no pending execution"));
       }
       auto it = records_.find(target);
+      if (it == records_.end()) {
+        return Result<ExecutionRecord>::fail(make_error(ErrorCode::Internal, "execution record missing"));
+      }
       it->second.status = ExecutionStatus::Running;
       it->second.started_at = clock_.now();
-      // run
-      Executable exec = executables_[target];
-      Result<std::any> outcome = Result<std::any>::ok(std::any{});
-      try {
-        outcome = exec();
-      } catch (const std::exception& exception) {
-        outcome = Result<std::any>::fail(
-            make_error(ErrorCode::Internal, "executable threw", exception.what()));
-      } catch (...) {
-        outcome = Result<std::any>::fail(
-            make_error(ErrorCode::Internal, "executable threw"));
-      }
-      it->second.finished_at = clock_.now();
-      if (outcome.has_value()) {
-        it->second.status = ExecutionStatus::Completed;
-        it->second.result = std::move(outcome.value());
+
+      Executable exec{};
+      auto eit = executables_.find(target);
+      if (eit != executables_.end()) {
+        exec = std::move(eit->second);
+        executables_.erase(eit);
       } else {
-        it->second.status = ExecutionStatus::Failed;
-        it->second.error = outcome.error();
+        exec = {};
       }
-      executables_.erase(target);
-      return Result<ExecutionRecord>::ok(it->second);
+
+      Result<std::any> outcome = Result<std::any>::ok(std::any{});
+      if (!exec) {
+        outcome = Result<std::any>::fail(
+            make_error(ErrorCode::Internal, "executable missing"));
+      } else {
+        try {
+          outcome = exec();
+        } catch (const std::exception& exception) {
+          outcome = Result<std::any>::fail(
+              make_error(ErrorCode::Internal, "executable threw", exception.what()));
+        } catch (...) {
+          outcome = Result<std::any>::fail(
+              make_error(ErrorCode::Internal, "executable threw"));
+        }
+      }
+
+      // re-find the record; it may have been mutated by the callback
+      auto rit = records_.find(target);
+      if (rit == records_.end()) {
+        return Result<ExecutionRecord>::fail(
+            make_error(ErrorCode::Internal, "execution record disappeared"));
+      }
+      rit->second.finished_at = clock_.now();
+      if (outcome.has_value()) {
+        rit->second.status = ExecutionStatus::Completed;
+        rit->second.result = std::move(outcome.value());
+      } else {
+        rit->second.status = ExecutionStatus::Failed;
+        rit->second.error = outcome.error();
+      }
+      return Result<ExecutionRecord>::ok(rit->second);
     } catch (const std::exception& exception) {
+      // best-effort: mark the task as failed if it was running
+      if (has_target) {
+        auto rit = records_.find(target);
+        if (rit != records_.end() && rit->second.status == ExecutionStatus::Running) {
+          rit->second.status = ExecutionStatus::Failed;
+          rit->second.error = make_error(ErrorCode::Internal, "run_one failed", exception.what());
+        }
+      }
       return Result<ExecutionRecord>::fail(
           make_error(ErrorCode::Internal, "run_one failed", exception.what()));
     } catch (...) {
+      if (has_target) {
+        auto rit = records_.find(target);
+        if (rit != records_.end() && rit->second.status == ExecutionStatus::Running) {
+          rit->second.status = ExecutionStatus::Failed;
+          rit->second.error = make_error(ErrorCode::Internal, "run_one failed");
+        }
+      }
       return Result<ExecutionRecord>::fail(make_error(ErrorCode::Internal, "run_one failed"));
     }
   }
@@ -199,8 +253,11 @@ class Executor {
   }
 
   void clear() noexcept {
-    records_.clear();
-    executables_.clear();
+    try {
+      records_.clear();
+      executables_.clear();
+    } catch (...) {
+    }
   }
 
  private:
