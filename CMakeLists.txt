@@ -13,7 +13,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(CORE_ENGINE_BUILD_TESTS "Build tests" ON)
 option(CORE_ENGINE_BUILD_BENCHMARKS "Build benchmarks" OFF)
 option(CORE_ENGINE_BUILD_EXAMPLES "Build examples" ON)
-option(CORE_ENGINE_BUILD_SHARED "Build shared library" OFF)
+option(CORE_ENGINE_BUILD_SHARED "Build shared library (not yet supported in 0.1.0)" OFF)
+if(CORE_ENGINE_BUILD_SHARED)
+  message(FATAL_ERROR "Shared library builds are not yet supported in 0.1.0: no public symbols are exported. Use the default static build.")
+endif()
 
 if(CORE_ENGINE_BUILD_SHARED)
   add_library(core_engine SHARED)
@@ -84,7 +87,7 @@ configure_package_config_file(
 write_basic_package_version_file(
   ${CMAKE_CURRENT_BINARY_DIR}/core_engineConfigVersion.cmake
   VERSION ${PROJECT_VERSION}
-  COMPATIBILITY SameMajorVersion
+  COMPATIBILITY SameMinorVersion
 )
 install(FILES
   ${CMAKE_CURRENT_BINARY_DIR}/core_engineConfig.cmake
