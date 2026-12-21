@@ -6,8 +6,9 @@ int main() {
 #error "CORE_ENGINE_API must be defined"
 #endif
 
-  // In a static build it expands to nothing: this declaration must compile.
-  int marker CORE_ENGINE_API = 0;
+  // Valid in both static (macro empty) and shared (macro expands to an
+  // attribute/specifier) builds.
+  CORE_ENGINE_API int marker = 0;
   (void)marker;
 
   // CORE_ENGINE_DEPRECATED must be defined

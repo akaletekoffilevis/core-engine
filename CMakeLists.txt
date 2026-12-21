@@ -13,6 +13,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(CORE_ENGINE_BUILD_TESTS "Build tests" ON)
 option(CORE_ENGINE_BUILD_BENCHMARKS "Build benchmarks" OFF)
 option(CORE_ENGINE_BUILD_EXAMPLES "Build examples" ON)
+option(CORE_ENGINE_BUILD_SHARED "Build shared library (not yet supported in 0.1.0)" OFF)
+if(CORE_ENGINE_BUILD_SHARED)
+  message(FATAL_ERROR "Shared library builds are not yet supported in 0.1.0: no public symbols are exported. Use the default static build.")
+endif()
 
 # Only static builds are supported in 0.1.0. Shared-library support (with
 # exported symbols) is deferred to a later phase.
@@ -58,7 +62,6 @@ install(TARGETS core_engine
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-  INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
