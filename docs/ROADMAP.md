@@ -10,7 +10,7 @@ Progressive delivery; each phase produces a testable result.
 - [x] Phase 5 — Resource System: resources and reservations
 - [x] Phase 6 — Decision Engine: rules, policies, arbitration
 - [x] Phase 7 — Scheduling System: ordering and planning
-- [ ] Phase 8 — Execution Engine: execution and task lifecycle
+- [x] Phase 8 — Execution Engine: execution and task lifecycle
 - [ ] Phase 9 — Concurrency: async execution and synchronization
 - [ ] Phase 10 — Monitoring: logs, metrics, traceability
 - [ ] Phase 11 — Public API: native API stabilization

@@ -78,6 +78,10 @@ add_executable(core_engine_unit_execution_executor unit/execution_executor.cpp)
 target_link_libraries(core_engine_unit_execution_executor PRIVATE core::engine)
 add_test(NAME execution_executor COMMAND core_engine_unit_execution_executor)
 
+add_executable(core_engine_integration_execution_run integration/execution_run.cpp)
+target_link_libraries(core_engine_integration_execution_run PRIVATE core::engine)
+add_test(NAME execution_run COMMAND core_engine_integration_execution_run)
+
 add_executable(core_engine_integration_decision_policy integration/decision_policy.cpp)
 target_link_libraries(core_engine_integration_decision_policy PRIVATE core::engine)
 add_test(NAME decision_policy COMMAND core_engine_integration_decision_policy)
