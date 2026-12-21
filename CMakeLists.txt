@@ -13,8 +13,15 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(CORE_ENGINE_BUILD_TESTS "Build tests" ON)
 option(CORE_ENGINE_BUILD_BENCHMARKS "Build benchmarks" OFF)
 option(CORE_ENGINE_BUILD_EXAMPLES "Build examples" ON)
+option(CORE_ENGINE_BUILD_SHARED "Build shared library" OFF)
 
-add_library(core_engine)
+if(CORE_ENGINE_BUILD_SHARED)
+  add_library(core_engine SHARED)
+  target_compile_definitions(core_engine PRIVATE CORE_ENGINE_SHARED CORE_ENGINE_BUILDING)
+  target_compile_definitions(core_engine INTERFACE CORE_ENGINE_SHARED)
+else()
+  add_library(core_engine STATIC)
+endif()
 add_library(core::engine ALIAS core_engine)
 
 target_include_directories(core_engine
@@ -45,6 +52,45 @@ else()
 endif()
 
 include(CTest)
+
+include(GNUInstallDirs)
+
+# Install rules
+set_target_properties(core_engine PROPERTIES EXPORT_NAME engine)
+
+install(TARGETS core_engine
+  EXPORT core_engineTargets
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
+
+install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+
+install(EXPORT core_engineTargets
+  FILE core_engineTargets.cmake
+  NAMESPACE core::
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/core_engine
+)
+
+# Package config and version files
+include(CMakePackageConfigHelpers)
+configure_package_config_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/cmake/core_engineConfig.cmake.in
+  ${CMAKE_CURRENT_BINARY_DIR}/core_engineConfig.cmake
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/core_engine
+)
+write_basic_package_version_file(
+  ${CMAKE_CURRENT_BINARY_DIR}/core_engineConfigVersion.cmake
+  VERSION ${PROJECT_VERSION}
+  COMPATIBILITY SameMajorVersion
+)
+install(FILES
+  ${CMAKE_CURRENT_BINARY_DIR}/core_engineConfig.cmake
+  ${CMAKE_CURRENT_BINARY_DIR}/core_engineConfigVersion.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/core_engine
+)
 
 if(CORE_ENGINE_BUILD_TESTS)
   add_subdirectory(tests)
