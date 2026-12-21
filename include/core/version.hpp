@@ -5,6 +5,9 @@
 #define CORE_ENGINE_VERSION_PATCH 0
 #define CORE_ENGINE_VERSION_STRING "0.1.0"
 
+// Compile-time feature check for the public API surface.
+#define CORE_ENGINE_HAS_PUBLIC_API 1
+
 // Visibility macro for shared-library builds. Empty by default (static build).
 #if defined(CORE_ENGINE_SHARED)
 #if defined(_WIN32) || defined(__CYGWIN__)

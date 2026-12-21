@@ -57,4 +57,47 @@ if(NOT EXISTS "${INSTALL_DIR}/include/core/core.hpp")
   message(FATAL_ERROR "umbrella header not installed")
 endif()
 
+# Verify a downstream consumer can configure, build, and link.
+list(GET _config 0 _config_file)
+get_filename_component(_config_dir "${_config_file}" DIRECTORY)
+set(CONSUMER_DIR "${BUILD_DIR}/consumer")
+file(MAKE_DIRECTORY "${CONSUMER_DIR}")
+file(WRITE "${CONSUMER_DIR}/CMakeLists.txt"
+  "cmake_minimum_required(VERSION 3.20)\n"
+  "project(consumer LANGUAGES CXX)\n"
+  "find_package(core_engine REQUIRED CONFIG)\n"
+  "add_executable(consumer main.cpp)\n"
+  "target_link_libraries(consumer PRIVATE core::engine)\n"
+  "target_compile_features(consumer PRIVATE cxx_std_20)\n")
+file(WRITE "${CONSUMER_DIR}/main.cpp"
+  "#include \"core/core.hpp\"\n"
+  "#include <iostream>\n"
+  "int main() {\n"
+  "  const auto v = core::version();\n"
+  "  std::cout << v.major << \".\" << v.minor << \".\" << v.patch;\n"
+  "  return (v.major == 0 && v.minor == 1 && v.patch == 0) ? 0 : 1;\n"
+  "}\n")
+
+execute_process(
+  COMMAND "${CMAKE_COMMAND}" -S "${CONSUMER_DIR}" -B "${CONSUMER_DIR}/build"
+          "-Dcore_engine_DIR=${_config_dir}"
+          -DCMAKE_BUILD_TYPE=Debug
+  RESULT_VARIABLE c_cfg_result
+  OUTPUT_VARIABLE c_cfg_out
+  ERROR_VARIABLE c_cfg_err
+)
+if(NOT c_cfg_result EQUAL 0)
+  message(FATAL_ERROR "consumer configure failed:\n${c_cfg_out}\n${c_cfg_err}")
+endif()
+
+execute_process(
+  COMMAND "${CMAKE_COMMAND}" --build "${CONSUMER_DIR}/build" --config Debug
+  RESULT_VARIABLE c_build_result
+  OUTPUT_VARIABLE c_build_out
+  ERROR_VARIABLE c_build_err
+)
+if(NOT c_build_result EQUAL 0)
+  message(FATAL_ERROR "consumer build failed:\n${c_build_out}\n${c_build_err}")
+endif()
+
 message(STATUS "install smoke: OK")
