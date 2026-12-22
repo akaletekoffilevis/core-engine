@@ -5,7 +5,11 @@ include("${CMAKE_CURRENT_LIST_DIR}/core_engineTargets.cmake")
 # The C ABI facade is implemented in C++ and links the C++ core. When installed
 # statically, tell CMake which languages' runtime libraries are required so a
 # pure-C consumer is linked with the C++ linker (GCC/Clang do not add it by
-# default; MSVC already links the CRT).
+# default; MSVC already links the CRT). CMake needs the CXX language enabled in
+# the consumer project in order to select that linker.
+if(NOT CMAKE_CXX_COMPILER_LOADED)
+  enable_language(CXX)
+endif()
 foreach(_core_engine_target IN ITEMS core::engine core::engine_c)
   if(TARGET ${_core_engine_target})
     get_target_property(_core_engine_target_type ${_core_engine_target} TYPE)

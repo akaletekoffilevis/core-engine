@@ -111,6 +111,7 @@ file(WRITE "${C_CONSUMER_DIR}/CMakeLists.txt"
   "project(c_consumer LANGUAGES C)\n"
   "find_package(core_engine REQUIRED CONFIG)\n"
   "add_executable(c_consumer main.c)\n"
+  "set_target_properties(c_consumer PROPERTIES LINKER_LANGUAGE CXX)\n"
   "target_link_libraries(c_consumer PRIVATE core::engine_c)\n")
 file(WRITE "${C_CONSUMER_DIR}/main.c"
   "#include \"core_engine/core_engine.h\"\n"
