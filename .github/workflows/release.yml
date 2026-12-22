@@ -15,19 +15,16 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            generator: Unix Makefiles
             ext: tar.gz
           - os: macos-latest
-            generator: Unix Makefiles
             ext: tar.gz
           - os: windows-latest
-            generator: Visual Studio 17 2022
             ext: zip
     steps:
       - uses: actions/checkout@v4
 
       - name: Configure
-        run: cmake -S . -B build -G "${{ matrix.generator }}" -DCMAKE_INSTALL_PREFIX=install -DCORE_ENGINE_BUILD_TESTS=OFF -DCORE_ENGINE_BUILD_EXAMPLES=OFF -DCORE_ENGINE_BUILD_SHARED=ON
+        run: cmake -S . -B build -DCMAKE_INSTALL_PREFIX=install -DCORE_ENGINE_BUILD_TESTS=OFF -DCORE_ENGINE_BUILD_EXAMPLES=OFF -DCORE_ENGINE_BUILD_SHARED=ON
 
       - name: Build
         run: cmake --build build --config Release
