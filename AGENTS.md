@@ -8,19 +8,19 @@
 
 - **Repository:** `https://github.com/akaletekoffilevis/core-engine` (public, `origin`, `gh` authenticated as `akaletekoffilevis`)
 - **Local path:** `C:\Users\hp\Desktop\core-engine`
-- **License:** MIT · **Version:** `0.1.0` · **C ABI version:** `CORE_ENGINE_C_ABI_VERSION = 1`
+- **License:** MIT · **Version:** `0.2.0` (library + docs site + tag `v0.2.0`) · **C ABI version:** `CORE_ENGINE_C_ABI_VERSION = 1`
 - **Nature:** Domain-agnostic native **C++20** library providing the generic mechanics of an execution system (events, queues, states, resources, decisions, scheduling, execution, concurrency, monitoring). **Not** an app, **not** a framework, **no** business/domain logic in the core, **no** language bridges inside the core.
 - **Docs site (GitHub Pages):** `https://akaletekoffilevis.github.io/core-engine/` — deployed directly on every push to `main` by `.github/workflows/pages.yml` (Pages source: `build_type: workflow`, artifact path `docs/site`).
 - **Language:** The user speaks **French**. Reply in French unless asked otherwise. Bilingual EN/FR is required for user-facing documentation.
 
 ## 2. Current verified state
 
-- All CI workflows green on `fce4dc4` (7 runs: `Docs`, `C/C++ CI`, `build`, `static-analysis`, `CI`, `tests`, plus `build`/`tests` matrices): MSVC + GCC + Clang, static + shared, 37/37 tests pass locally in both `build/dev` and `build/dev-shared`.
-- Public `main` branch pushed; tag `v0.1.0` currently points to `9e5a91c` (earlier commit, before C ABI v1 extensions / shared builds / docs site).
-- `.gitignore` ignores `/docs/superpowers/` (local planning notes remain on disk but **not** in Git).
+- All CI workflows green on `a7a6179` and on the `v0.2.0` release commit (`Docs`, `C/C++ CI`, `build`, `static-analysis`, `CI`, `tests`, plus `build`/`tests` matrices): MSVC + GCC + Clang, static + shared, 37/37 tests pass locally in both `build/dev` and `build/dev-shared`.
+- Public `main` branch pushed; tag `v0.1.0` stays at `9e5a91c` (historical 0.1.0 release); new tag `v0.2.0` points to the current `main` (C ABI v1 extensions, shared builds, bilingual docs site, multi-language guides).
+- Local ignored `docs/superpowers/` directory has been deleted from disk and remains ignored in `.gitignore`.
 - Documentation site `docs/site/` delivered with:
   - Tailwind CSS **via Play CDN** (`https://cdn.tailwindcss.com`) — explicitly requested by the user instead of local install. Keep the CDN; ignore the production warning it logs.
-  - Full **EN/FR** i18n dictionary (`assets/i18n.js`, 196 paired keys, `data-i18n` / `data-i18n-html` / `data-i18n-placeholder` / `data-i18n-aria`, `{{code.cmt.*}}` tokens for localized comments in code).
+  - Full **EN/FR** i18n dictionary (`assets/i18n.js`, 197 paired keys, `data-i18n` / `data-i18n-html` / `data-i18n-placeholder` / `data-i18n-aria`, `{{code.cmt.*}}` tokens for localized comments in code).
   - **Light/dark mode** with `localStorage` (`ce-docs-theme`) and `prefers-color-scheme` fallback, class-based `dark` on `<html>`.
   - **Responsive**: desktop sticky sidebar + right TOC (2xl), mobile drawer, 10 quickstart tabs, 6 cookbook groups, 34 filterable use cases, filterable ABI function groups, 14 status codes, CMake options, FAQ/glossary, ⌘K search palette, copy buttons, reading progress bar, architecture SVG.
   - Verified in headless Chrome: 0 console errors, no horizontal overflow at 1440 / 1024 / 768 / 390 px, EN/FR + light/dark toggles working.
@@ -80,11 +80,11 @@ Local headless Chrome verification helper used previously: `C:\Users\hp\AppData\
 
 ## 6. Ce qui reste à faire / Remaining work (prioritized)
 
-### A. Immediate / explicitly pending with the user
+### A. Completed / verified
 
-1. **[Ask user]** Delete the local ignored `C:\Users\hp\Desktop\core-engine\docs\superpowers\` directory from disk? It is **not tracked** and ignored by `.gitignore`, but the user previously reported still seeing `docs/superpowers/plans` locally. Do not delete without confirmation.
-2. **[Ask user]** Move tag `v0.1.0` (currently at `9e5a91c`) to current `main`, or keep it as a historical tag and cut `v0.2.0` for the C ABI v1 / shared-libs / docs-site work? Ask before moving or creating tags.
-3. **[Verify after push]** Confirm the `Docs` workflow on the latest commit deploys successfully and the live site `https://akaletekoffilevis.github.io/core-engine/` serves the new bilingual site (check EN/FR, dark mode, mobile, and the link to `docs/LANGUAGE_BINDINGS.md`).
+1. [x] Local ignored `docs/superpowers/` deleted from disk (user confirmed).
+2. [x] `v0.1.0` kept at `9e5a91c`; new `v0.2.0` tag created at current `main` and pushed (user confirmed).
+3. [x] `Docs` workflow deploys successfully on push to `main`; live site `https://akaletekoffilevis.github.io/core-engine/` returns HTTP 200 with the bilingual EN/FR day/night assets and `docs/LANGUAGE_BINDINGS.md` links.
 
 ### B. Quality hardening (recommended next)
 
@@ -104,12 +104,12 @@ Local headless Chrome verification helper used previously: `C:\Users\hp\AppData\
 
 12. Keep all 6+ GitHub workflows green after any change (`gh run list --limit 6`, then `gh run view <id>` on failure).
 13. Keep `README.md` and `README.fr.md` links in sync with `docs/site/index.html` and `CHANGELOG.md`.
-14. Update `CHANGELOG.md` when cutting a new version; never rewrite `v0.1.0` history without user approval.
+14. `CHANGELOG.md` has a `[0.2.0] - 2026-12-22` section; `v0.1.0` history is untouched. Update `CHANGELOG.md` and both `CMakeLists.txt` + `include/core/version.hpp` + test expectations together when cutting future versions.
 
 ---
 
 ## 7. Handover summary (FR)
 
-Le projet est **terminé et fonctionnel** : ABI C v1 stable, bibliothèques partagées, 37 tests verts en statique et partagé, CI complète verte sur MSVC/GCC/Clang, site de documentation bilingue EN/FR jour/nuit responsive avec Tailwind CDN, GitHub Pages actif, et guides complets multi-langages (`docs/QUICKSTART.md`, `docs/C_ABI_GUIDE.md`, `docs/LANGUAGE_BINDINGS.md`).
+Le projet est **terminé et fonctionnel** en version **0.2.0** : ABI C v1 stable, bibliothèques partagées, 37 tests verts en statique et partagé, CI complète verte sur MSVC/GCC/Clang, site de documentation bilingue EN/FR jour/nuit responsive avec Tailwind CDN, GitHub Pages actif, guides complets multi-langages (`docs/QUICKSTART.md`, `docs/C_ABI_GUIDE.md`, `docs/LANGUAGE_BINDINGS.md`), `AGENTS.md`, dossier local `docs/superpowers/` supprimé et tag `v0.2.0` poussé (`v0.1.0` conservé).
 
-**Il reste principalement :** (1) demander à l'utilisateur s'il faut supprimer le dossier local ignoré `docs/superpowers/`, (2) demander s'il faut déplacer le tag `v0.1.0` vers `main` ou créer `v0.2.0`, (3) vérifier le déploiement du site après le dernier push, (4) optionnellement valider la compilation de tous les extraits de code et ajouter un smoke test d'installation partagée. **Ne pusher que sur demande explicite de l'utilisateur.**
+**Reste optionnel :** valider la compilation de tous les extraits de code, tester les extraits FFI sur une vraie bibliothèque partagée, ajouter un smoke test d'installation partagée, QA visuelle du site live, puis extensions éventuelles (wrappers par langage, benchmarks). **Ne pusher que sur demande explicite de l'utilisateur.**

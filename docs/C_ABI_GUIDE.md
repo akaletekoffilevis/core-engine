@@ -13,7 +13,7 @@ The C ABI facade (`core::engine_c` / `interoperability/c/include/core_engine/cor
 - Header: `interoperability/c/include/core_engine/core_engine.h`
 - CMake target: `core::engine_c`
 - ABI version macro: `CORE_ENGINE_C_ABI_VERSION` — currently **1**
-- Library semver: `core_engine_version_*` — currently **0.1.0**
+- Library semver: `core_engine_version_*` — currently **0.2.0**
 - No language bridges live inside the core. Bridges (Python, .NET, Rust, Node.js, Go, Java, Dart, PHP…) are separate consumers of this contract.
 
 ### Contract rules
@@ -171,7 +171,7 @@ La façade ABI C (`core::engine_c` / `interoperability/c/include/core_engine/cor
 - En-tête : `interoperability/c/include/core_engine/core_engine.h`
 - Cible CMake : `core::engine_c`
 - Macro de version d'ABI : `CORE_ENGINE_C_ABI_VERSION` — actuellement **1**
-- Version sémantique de la bibliothèque : `core_engine_version_*` — actuellement **0.1.0**
+- Version sémantique de la bibliothèque : `core_engine_version_*` — actuellement **0.2.0**
 - Aucun pont de langage n'est inclus dans le cœur : les ponts (Python, .NET, Rust, Node.js, Go, Java, Dart, PHP…) sont des consommateurs indépendants de ce contrat.
 
 ### Règles du contrat

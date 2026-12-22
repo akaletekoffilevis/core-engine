@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 #define CORE_ENGINE_VERSION_MAJOR 0
-#define CORE_ENGINE_VERSION_MINOR 1
+#define CORE_ENGINE_VERSION_MINOR 2
 #define CORE_ENGINE_VERSION_PATCH 0
-#define CORE_ENGINE_VERSION_STRING "0.1.0"
+#define CORE_ENGINE_VERSION_STRING "0.2.0"
 
 // Compile-time feature check for the public API surface.
 #define CORE_ENGINE_HAS_PUBLIC_API 1

@@ -33,7 +33,7 @@ Copy that file next to your executable, or add its directory to the dynamic load
 - macOS: `DYLD_LIBRARY_PATH=/abs/path/to/build/shared`
 - Windows: add the directory to `PATH`, or place `core_engine_c.dll` beside the `.exe`
 
-> **Verify first:** `core_engine_abi_version()` must return `1`, and `core_engine_version_string()` returns `"0.1.0"`. If loading fails, check architecture (x64 vs x86), OS, and dependency path.
+> **Verify first:** `core_engine_abi_version()` must return `1`, and `core_engine_version_string()` returns `"0.2.0"`. If loading fails, check architecture (x64 vs x86), OS, and dependency path.
 
 ### FFI type mapping
 
@@ -556,7 +556,7 @@ Copiez ce fichier à côté de votre exécutable, ou ajoutez son dossier au chem
 - macOS : `DYLD_LIBRARY_PATH=/chemin/absolu/vers/build/shared`
 - Windows : ajoutez le dossier à `PATH`, ou placez `core_engine_c.dll` à côté du `.exe`
 
-> **Vérification rapide :** `core_engine_abi_version()` doit retourner `1`, et `core_engine_version_string()` retourne `"0.1.0"`.
+> **Vérification rapide :** `core_engine_abi_version()` doit retourner `1`, et `core_engine_version_string()` retourne `"0.2.0"`.
 
 ### Correspondance des types FFI
 

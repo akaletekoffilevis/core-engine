@@ -78,7 +78,7 @@ file(WRITE "${CONSUMER_DIR}/main.cpp"
   "int main() {\n"
   "  const auto v = core::version();\n"
   "  std::cout << v.major << \".\" << v.minor << \".\" << v.patch;\n"
-  "  return (v.major == 0 && v.minor == 1 && v.patch == 0) ? 0 : 1;\n"
+  "  return (v.major == 0 && v.minor == 2 && v.patch == 0) ? 0 : 1;\n"
   "}\n")
 
 execute_process(
@@ -118,7 +118,7 @@ file(WRITE "${C_CONSUMER_DIR}/main.c"
   "#include <string.h>\n"
   "int main(void) {\n"
   "  if (core_engine_abi_version() != 1u) return 1;\n"
-  "  if (strcmp(core_engine_version_string(), \"0.1.0\") != 0) return 2;\n"
+  "  if (strcmp(core_engine_version_string(), \"0.2.0\") != 0) return 2;\n"
   "  return 0;\n"
   "}\n")
 

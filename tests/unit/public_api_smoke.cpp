@@ -8,7 +8,7 @@ int main() {
 
   // version macros match runtime
   static_assert(CORE_ENGINE_VERSION_MAJOR == 0);
-  static_assert(CORE_ENGINE_VERSION_MINOR == 1);
+  static_assert(CORE_ENGINE_VERSION_MINOR == 2);
   static_assert(CORE_ENGINE_VERSION_PATCH == 0);
   const auto v = version();
   auto fail = [&](const char* expr) {
@@ -18,7 +18,7 @@ int main() {
   if (!(v.major == CORE_ENGINE_VERSION_MAJOR)) return fail("v.major == CORE_ENGINE_VERSION_MAJOR");
   if (!(v.minor == CORE_ENGINE_VERSION_MINOR)) return fail("v.minor == CORE_ENGINE_VERSION_MINOR");
   if (!(v.patch == CORE_ENGINE_VERSION_PATCH)) return fail("v.patch == CORE_ENGINE_VERSION_PATCH");
-  if (!(std::string{CORE_ENGINE_VERSION_STRING} == "0.1.0")) return fail("version string == 0.1.0");
+  if (!(std::string{CORE_ENGINE_VERSION_STRING} == "0.2.0")) return fail("version string == 0.2.0");
 
   // visibility macro is defined (expands to nothing in a static build)
 #if !defined(CORE_ENGINE_API)

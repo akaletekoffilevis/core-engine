@@ -1,4 +1,4 @@
-/* CORE ENGINE documentation — structured reference content (accurate to 0.1.0 / C ABI v1) */
+/* CORE ENGINE documentation — structured reference content (accurate to 0.2.0 / C ABI v1) */
 window.CE_CONTENT = {
   /* ---------------------------------------------------------------- Quickstarts */
   quickstart: [
@@ -456,7 +456,7 @@ target_link_libraries(my_app PRIVATE core::engine)
 #include <iostream>
 
 int main() {
-  std::cout << core::version() << '\\n';              // "0.1.0"
+  std::cout << core::version() << '\\n';              // "0.2.0"
   std::cout << CORE_ENGINE_VERSION_MAJOR << '.'
             << CORE_ENGINE_VERSION_MINOR << '.'
             << CORE_ENGINE_VERSION_PATCH << '\\n';
@@ -785,7 +785,7 @@ int main(void) {
         { sig: "uint32_t core_engine_version_major(void)", en: "Library major version.", fr: "Version majeure de la bibliothèque." },
         { sig: "uint32_t core_engine_version_minor(void)", en: "Library minor version.", fr: "Version mineure de la bibliothèque." },
         { sig: "uint32_t core_engine_version_patch(void)", en: "Library patch version.", fr: "Version de correctif de la bibliothèque." },
-        { sig: "const char* core_engine_version_string(void)", en: "Static NUL-terminated version string, e.g. \"0.1.0\". Do not free.", fr: "Chaîne statique terminée par NUL, ex. « 0.1.0 ». Ne pas libérer." }
+        { sig: "const char* core_engine_version_string(void)", en: "Static NUL-terminated version string, e.g. \"0.2.0\". Do not free.", fr: "Chaîne statique terminée par NUL, ex. « 0.2.0 ». Ne pas libérer." }
       ]
     },
     {

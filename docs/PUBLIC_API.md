@@ -2,7 +2,7 @@
 
 ## Stability policy
 
-- The public API lives under `include/core/` and is versioned with `CORE_ENGINE_VERSION_MAJOR.MINOR.PATCH` (currently 0.1.0).
+- The public API lives under `include/core/` and is versioned with `CORE_ENGINE_VERSION_MAJOR.MINOR.PATCH` (currently 0.2.0).
 - During 0.x, minor versions may introduce breaking changes; patch versions are bug fixes only.
 - After 1.0, the API follows semantic versioning: breaking changes bump major, additions bump minor, fixes bump patch.
 - Deprecation: use `CORE_ENGINE_DEPRECATED("reason")` on a declaration; deprecated APIs remain for at least one minor release before removal.
@@ -44,7 +44,7 @@ Rules:
 - Status codes (`core_engine_status_t`) for errors; `core_engine_status_name/message_copy` for buffer-safe messages.
 - Additive changes only within an ABI version; breaking changes bump the C ABI version.
 
-Current surface (0.1.0 / ABI 1):
+Current surface (0.2.0 / ABI 1):
 - Version/ABI queries.
 - Status name + message copy.
 - Sequential ID generator handle (`create/next/destroy`).

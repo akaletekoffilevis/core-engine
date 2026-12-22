@@ -40,7 +40,7 @@ window.CE_I18N = {
     "progress": "Reading progress",
 
     /* hero */
-    "hero.badge": "v0.1.0 · C++20 · C ABI v1 · MIT",
+    "hero.badge": "v0.2.0 · C++20 · C ABI v1 · MIT",
     "hero.kicker": "Domain-agnostic native engine",
     "hero.title": "The generic engine behind your systems.",
     "hero.lead": "CORE ENGINE is a modular C++20 library providing the mechanics of an execution system — events, queues, states, resources, decisions, scheduling, execution and monitoring — without tying you to a domain, UI, database or transport.",
@@ -303,7 +303,7 @@ window.CE_I18N = {
     "progress": "Progression de lecture",
 
     /* hero */
-    "hero.badge": "v0.1.0 · C++20 · ABI C v1 · MIT",
+    "hero.badge": "v0.2.0 · C++20 · ABI C v1 · MIT",
     "hero.kicker": "Moteur natif agnostique du domaine",
     "hero.title": "Le moteur générique derrière vos systèmes.",
     "hero.lead": "CORE ENGINE est une bibliothèque C++20 modulaire qui fournit les mécanismes d'un système d'exécution — événements, files, états, ressources, décisions, ordonnancement, exécution et supervision — sans vous lier à un domaine, une interface, une base de données ou un transport.",

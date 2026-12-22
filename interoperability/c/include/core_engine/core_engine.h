@@ -1,4 +1,4 @@
-﻿/* Stable C ABI facade for CORE ENGINE (0.1.0).
+﻿/* Stable C ABI facade for CORE ENGINE (0.2.0, ABI 1).
  * Public C contract: no C++ types cross this boundary.
  * ABI is versioned by CORE_ENGINE_C_ABI_VERSION; additive changes only within a major ABI.
  */
