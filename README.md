@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**API:** [docs/PUBLIC_API.md](docs/PUBLIC_API.md) · **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · **Docs site source:** [`docs/site/index.html`](docs/site/index.html) (deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`)
+**API:** [docs/PUBLIC_API.md](docs/PUBLIC_API.md) · **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · **[Other languages (Python, C#, Rust, Node.js, Go, Java, Dart, PHP)](docs/LANGUAGE_BINDINGS.md)** · **Docs site source:** [`docs/site/index.html`](docs/site/index.html) (deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`)
 
 ---
 
@@ -120,7 +120,7 @@ int main(void) {
 }
 ```
 
-Link against **`core::engine_c`**. The C facade exposes a versioned ABI (`CORE_ENGINE_C_ABI_VERSION`) and **no C++ types**. See [interoperability/README.md](interoperability/README.md).
+Link against **`core::engine_c`**. The C facade exposes a versioned ABI (`CORE_ENGINE_C_ABI_VERSION`) and **no C++ types**. See [interoperability/README.md](interoperability/README.md), [docs/C_ABI_GUIDE.md](docs/C_ABI_GUIDE.md), and [docs/LANGUAGE_BINDINGS.md](docs/LANGUAGE_BINDINGS.md) for complete import/usage examples in **Python, C#, Rust, Node.js, Go, Java, Dart and PHP**.
 
 ## 30+ example use cases
 
@@ -182,6 +182,7 @@ docs/                architecture, module docs, ADRs, roadmap, public API, site
 - [Public API & stability policy](docs/PUBLIC_API.md)
 - [Core concepts](docs/CORE_CONCEPTS.md) and per-module docs in [`docs/`](docs/)
 - [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [ADRs](docs/adr/)
+- [Multi-language quick start](docs/QUICKSTART.md) · [C ABI guide](docs/C_ABI_GUIDE.md) · [Import & usage from other languages](docs/LANGUAGE_BINDINGS.md)
 - [C ABI facade](interoperability/README.md)
 - [Compiler/platform support policy](docs/SUPPORT.md)
 
