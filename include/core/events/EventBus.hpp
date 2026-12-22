@@ -9,6 +9,7 @@
 #include "core/events/EventDispatcher.hpp"
 #include "core/events/EventRegistry.hpp"
 #include "core/events/EventResult.hpp"
+#include "core/version.hpp"
 
 #include <cstddef>
 #include <deque>
@@ -18,7 +19,7 @@
 
 namespace core::events {
 
-class EventBus {
+class CORE_ENGINE_API EventBus {
  public:
   EventBus(IClock& clock, IIdGenerator& ids);
 

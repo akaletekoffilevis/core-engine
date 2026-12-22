@@ -1,5 +1,7 @@
 #pragma once
 
+#include "core/version.hpp"
+
 #include <chrono>
 #include <string>
 
@@ -7,18 +9,18 @@ namespace core {
 
 using Timestamp = std::chrono::nanoseconds;
 
-class IClock {
+class CORE_ENGINE_API IClock {
  public:
   virtual ~IClock() = default;
   [[nodiscard]] virtual Timestamp now() = 0;
 };
 
-class SystemClock final : public IClock {
+class CORE_ENGINE_API SystemClock final : public IClock {
  public:
   [[nodiscard]] Timestamp now() override;
 };
 
-class ManualClock final : public IClock {
+class CORE_ENGINE_API ManualClock final : public IClock {
  public:
   explicit ManualClock(Timestamp start = Timestamp{0}) noexcept;
 
@@ -32,6 +34,6 @@ class ManualClock final : public IClock {
 
 // The core stays portable: timestamps are formatted as decimal nanoseconds,
 // not as calendar time. No time-zone database is needed.
-[[nodiscard]] std::string format_timestamp(Timestamp value);
+[[nodiscard]] CORE_ENGINE_API std::string format_timestamp(Timestamp value);
 
 } // namespace core

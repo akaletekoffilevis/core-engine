@@ -62,7 +62,7 @@ int main() {
 
   // no match -> NotFound
   DecisionContext empty_ctx{};
-  empty_ctx.facts.set("x", "0"); // ignore result
+  (void)empty_ctx.facts.set("x", "0");
   // rule conditions all return true, so to test no-match, use a context with a rule that returns false
   Rule r_false{make_id<DecisionTag>(ids, err), "false-rule", 1,
                [](const DecisionContext&) { return false; }, "never", 5};

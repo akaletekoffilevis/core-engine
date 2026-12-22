@@ -3,6 +3,7 @@
 #include "core/common/Result.hpp"
 #include "core/events/EventType.hpp"
 #include "core/events/EventHandler.hpp"
+#include "core/version.hpp"
 
 #include <cstddef>
 #include <memory>
@@ -11,7 +12,7 @@
 
 namespace core::events {
 
-class EventRegistry {
+class CORE_ENGINE_API EventRegistry {
  public:
   [[nodiscard]] VoidResult subscribe(EventType type, std::shared_ptr<IEventHandler> handler);
   [[nodiscard]] VoidResult unsubscribe(const IEventHandler* handler);

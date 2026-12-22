@@ -21,9 +21,10 @@
 
 ## Visibility and linkage
 
-- Only static builds are supported in 0.1.0 (`CORE_ENGINE_BUILD_SHARED` is reserved for a future release).
-- `CORE_ENGINE_API` is empty in the supported static configuration.
-- Shared-library support (with exported symbols) is deferred to a later phase.
+- Default build is static (`CORE_ENGINE_BUILD_SHARED=OFF`).
+- Shared builds are supported (`CORE_ENGINE_BUILD_SHARED=ON`) for both `core::engine` and the C ABI facade `core::engine_c`.
+- `CORE_ENGINE_API` expands to export/import attributes in shared builds and is empty in static builds. Define `CORE_ENGINE_SHARED` when consuming a shared build (CMake targets set this automatically).
+- On MSVC, C4251/C4275 warnings are suppressed for exported classes that intentionally expose STL types; the **C ABI** remains the stable cross-compiler boundary.
 
 ## Thread safety
 
@@ -31,7 +32,27 @@
 - Concurrency primitives (`core/concurrency/`) follow STL semantics.
 - Clients must synchronize access to shared engine instances.
 
+## C ABI surface (stable, versioned)
+
+Header: `interoperability/c/include/core_engine/core_engine.h`  
+Target: `core::engine_c`  
+ABI version: `CORE_ENGINE_C_ABI_VERSION` (currently 1)
+
+Rules:
+- No C++ types, templates, or exceptions cross the boundary.
+- Opaque handles + explicit create/destroy.
+- Status codes (`core_engine_status_t`) for errors; `core_engine_status_name/message_copy` for buffer-safe messages.
+- Additive changes only within an ABI version; breaking changes bump the C ABI version.
+
+Current surface (0.1.0 / ABI 1):
+- Version/ABI queries.
+- Status name + message copy.
+- Sequential ID generator handle (`create/next/destroy`).
+- Manual clock handle (`create/now/advance/set/destroy`, nanoseconds).
+- State machine handle (`create/add_state/set_initial/add_transition/transition/current/reset/destroy`).
+- Engine configuration handle (`create/set_*/validate/destroy`), log-level parse, timestamp formatting.
+
 ## ABI
 
 - The C++ ABI is not guaranteed across compiler versions; rebuild against the same toolchain.
-- A stable C ABI facade is provided under `interoperability/c/` (header `core_engine/core_engine.h`, CMake target `core::engine_c`). It exposes only C primitives/pointers and no C++ types; its ABI is versioned by `CORE_ENGINE_C_ABI_VERSION`. Language bridges live outside the core and should bind to this facade, not to C++ internals.
+- The C ABI above is the stable cross-language/cross-compiler boundary. Language bridges live outside the core and should bind to this facade, not to C++ internals.

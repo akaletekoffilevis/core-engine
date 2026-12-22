@@ -14,15 +14,28 @@ option(CORE_ENGINE_BUILD_TESTS "Build tests" ON)
 option(CORE_ENGINE_BUILD_BENCHMARKS "Build benchmarks" OFF)
 option(CORE_ENGINE_BUILD_EXAMPLES "Build examples" ON)
 option(CORE_ENGINE_BUILD_C_ABI "Build the C ABI facade (interoperability/c)" ON)
-option(CORE_ENGINE_BUILD_SHARED "Build shared library (not yet supported in 0.1.0)" OFF)
-if(CORE_ENGINE_BUILD_SHARED)
-  message(FATAL_ERROR "Shared library builds are not yet supported in 0.1.0: no public symbols are exported. Use the default static build.")
-endif()
+option(CORE_ENGINE_BUILD_SHARED "Build shared libraries (core + C ABI facade)" OFF)
 
-# Only static builds are supported in 0.1.0. Shared-library support (with
-# exported symbols) is deferred to a later phase.
-add_library(core_engine STATIC)
+if(CORE_ENGINE_BUILD_SHARED)
+  add_library(core_engine SHARED)
+  target_compile_definitions(core_engine
+    PUBLIC CORE_ENGINE_SHARED
+    PRIVATE CORE_ENGINE_BUILDING
+  )
+  set_target_properties(core_engine PROPERTIES
+    CXX_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN YES
+  )
+else()
+  add_library(core_engine STATIC)
+endif()
 add_library(core::engine ALIAS core_engine)
+
+if(MSVC)
+  # Exported classes intentionally contain STL members/private types; suppress the
+  # resulting noise on MSVC. The C ABI remains the stable cross-compiler boundary.
+  target_compile_options(core_engine PRIVATE /wd4251 /wd4275)
+endif()
 
 target_include_directories(core_engine
   PUBLIC
@@ -47,9 +60,23 @@ target_sources(core_engine
 
 # C ABI facade (stable C contract). No language bridges here.
 if(CORE_ENGINE_BUILD_C_ABI)
-  add_library(core_engine_c STATIC
-    interoperability/c/src/core_engine_c.cpp
-  )
+  if(CORE_ENGINE_BUILD_SHARED)
+    add_library(core_engine_c SHARED
+      interoperability/c/src/core_engine_c.cpp
+    )
+    target_compile_definitions(core_engine_c
+      PUBLIC CORE_ENGINE_C_SHARED
+      PRIVATE CORE_ENGINE_C_BUILDING
+    )
+    set_target_properties(core_engine_c PROPERTIES
+      CXX_VISIBILITY_PRESET hidden
+      VISIBILITY_INLINES_HIDDEN YES
+    )
+  else()
+    add_library(core_engine_c STATIC
+      interoperability/c/src/core_engine_c.cpp
+    )
+  endif()
   add_library(core::engine_c ALIAS core_engine_c)
   target_include_directories(core_engine_c
     PUBLIC
@@ -62,6 +89,9 @@ if(CORE_ENGINE_BUILD_C_ABI)
   target_link_libraries(core_engine_c PUBLIC core::engine)
   target_compile_features(core_engine_c PUBLIC cxx_std_20)
   set_target_properties(core_engine_c PROPERTIES EXPORT_NAME engine_c)
+  if(MSVC)
+    target_compile_options(core_engine_c PRIVATE /wd4251 /wd4275)
+  endif()
 endif()
 
 if(MSVC)

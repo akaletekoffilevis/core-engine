@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+- Extended the stable C ABI facade (ABI 1) with opaque handles and operations for sequential IDs, manual clock, state machine, engine configuration, status helpers, log-level parsing, and timestamp formatting.
+- Shared-library support (`CORE_ENGINE_BUILD_SHARED=ON`) with exported public symbols (`CORE_ENGINE_API`, `CORE_ENGINE_C_API`) and Windows runtime DLL handling for tests.
+- GitHub Actions CI (Linux/macOS/Windows, static + shared), GitHub Pages docs deployment workflow, and release packaging workflow.
+- Documentation site (`docs/site/index.html`), `docs/ARCHITECTURE.md`, `docs/SUPPORT.md`, expanded `README.md` (30+ use cases), updated `CONTRIBUTING.md` and `LICENSE`.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

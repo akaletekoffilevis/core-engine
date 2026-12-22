@@ -2,6 +2,7 @@
 
 #include "core/common/Error.hpp"
 #include "core/common/Result.hpp"
+#include "core/version.hpp"
 
 #include <chrono>
 #include <cstddef>
@@ -23,10 +24,10 @@ struct EngineConfiguration {
   bool metrics_enabled{true};
 };
 
-[[nodiscard]] Result<EngineConfiguration> validate(const EngineConfiguration& config);
+[[nodiscard]] CORE_ENGINE_API Result<EngineConfiguration> validate(const EngineConfiguration& config);
 
-[[nodiscard]] VoidResult parse_log_level(std::string_view text, LogLevel& out);
+[[nodiscard]] CORE_ENGINE_API VoidResult parse_log_level(std::string_view text, LogLevel& out);
 
-[[nodiscard]] std::string_view to_string(LogLevel level) noexcept;
+[[nodiscard]] CORE_ENGINE_API std::string_view to_string(LogLevel level) noexcept;
 
 } // namespace core

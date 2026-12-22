@@ -1,0 +1,219 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CORE ENGINE — C++20 event/decision/execution engine</title>
+  <meta name="description" content="CORE ENGINE is a modular C++20 native library for events, queues, states, resources, decisions, scheduling, execution, and monitoring. Stable C++ API + C ABI facade.">
+  <style>
+    :root{--bg:#0b0f14;--panel:#121922;--panel2:#0f151d;--text:#e8edf2;--muted:#a7b3bf;--line:#223041;--accent:#7dd3a7;--accent2:#7cc7ff;--code:#0a1118;--warn:#f2c078}
+    *{box-sizing:border-box} body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:linear-gradient(180deg,#0b0f14,#0d131b 40%,#0b0f14);color:var(--text)}
+    a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    header{padding:56px 0 28px;border-bottom:1px solid var(--line);background:radial-gradient(900px 300px at 20% -10%,#1a3a2a55,transparent),radial-gradient(700px 260px at 80% 0%,#16324a66,transparent)}
+    .badge{display:inline-block;padding:4px 10px;border:1px solid #2d6a52;border-radius:999px;color:var(--accent);font-size:13px;background:#12241c}
+    h1{font-size:48px;line-height:1.1;margin:14px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+    .lead{max-width:820px;color:var(--muted);font-size:19px;margin:0 0 20px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+    .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--panel)}
+    .btn.primary{background:var(--accent);color:#072014;border-color:#7dd3a7}
+    .btn:hover{text-decoration:none;filter:brightness(1.06)}
+    .meta{color:var(--muted);font-size:14px;margin-top:10px}
+    nav{position:sticky;top:0;background:#0b0f14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+    nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:10px 24px;font-size:14px}
+    section{padding:40px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:30px;margin:0 0 10px;letter-spacing:-.01em} h3{font-size:18px;margin:0 0 8px}
+    p{margin:0 0 12px} .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;margin:10px 0 0}
+    code{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d7e6f5}
+    .k{color:#9ad1ff} .s{color:#b9f0c8} .c{color:#7f93a8}
+    .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    @media (max-width:860px){.cols{grid-template-columns:1fr} h1{font-size:38px}}
+    ul.examples{columns:2;column-gap:28px;margin:10px 0 0;padding-left:20px}
+    @media (max-width:860px){ul.examples{columns:1}}
+    ul.examples li{margin:6px 0;color:#d6dfe8}
+    .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#1a2633;color:#bcd0e3;border:1px solid #2a3a4d;margin-left:6px;vertical-align:middle}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{color:#cfe0ef;font-weight:600} td{color:var(--muted)}
+    .note{background:#18140d;border:1px solid #5a4520;color:#f3dfb8;padding:12px 14px;border-radius:10px;font-size:14px;margin-top:14px}
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badge">v0.1.0 · C++20 · C ABI · MIT</div>
+    <h1><span>CORE ENGINE</span><br>the generic engine behind your systems.</h1>
+    <p class="lead">A modular, native C++20 library that gives you the building blocks of an execution system — events, queues, states, resources, decisions, scheduling, execution and monitoring — without locking you into any domain, UI, database, or network.</p>
+    <div class="cta">
+      <a class="btn primary" href="#quickstart">Quick start</a>
+      <a class="btn" href="README.md">Repository README</a>
+      <a class="btn" href="#c-abi">C ABI</a>
+    </div>
+    <p class="meta">Deterministic by design · typed errors (no exceptions across the API) · Linux / macOS / Windows · GCC / Clang / MSVC</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#what">What it is</a><a href="#modules">Modules</a><a href="#quickstart">Quick start</a><a href="#examples">30+ use cases</a><a href="#c-abi">C ABI</a><a href="#status">Status &amp; roadmap</a>
+</div></nav>
+
+<section id="what"><div class="wrap cols">
+  <div>
+    <h2>What it is</h2>
+    <p>CORE ENGINE is a <strong>reusable core</strong>: you plug your domain rules into generic mechanisms instead of rebuilding the same orchestration logic for every project. It is not a framework and not an app — it is the engine underneath.</p>
+    <p class="muted">One core, many integration surfaces, many independent applications. The core stays independent of clients, UI, databases and transport. Public API is separated from internals.</p>
+  </div>
+  <div class="card">
+    <h3>Design goals</h3>
+    <p>• Deterministic mode for tests &amp; reproducibility<br>• Typed <code>Result</code>/<code>VoidResult</code> errors (no exceptions across the public API)<br>• Explicit validation and configuration<br>• Extensibility via interfaces/policies<br>• Portable C++20 (STL first, no mandatory external dependency)</p>
+  </div>
+</div></section>
+
+<section id="modules"><div class="wrap">
+  <h2>Modules</h2>
+  <p class="muted">Each module is generic and composable. Use one, or wire several together.</p>
+  <div class="grid">
+    <div class="card"><h3>Events</h3><p>Synchronous event bus, dispatcher and typed handlers. Deterministic dispatch over a registry.</p></div>
+    <div class="card"><h3>Queues</h3><p>Generic FIFO, LIFO and priority queues behind a common interface.</p></div>
+    <div class="card"><h3>States</h3><p>State machine with guarded transitions and explicit invalid-transition errors.</p></div>
+    <div class="card"><h3>Resources</h3><p>Typed resource manager with capacity and all-or-nothing reservations.</p></div>
+    <div class="card"><h3>Decisions</h3><p>Rule/policy engine with arbitration (first-match, highest-score, …).</p></div>
+    <div class="card"><h3>Scheduling</h3><p>FIFO, priority and dependency-based planning into an executable order.</p></div>
+    <div class="card"><h3>Execution</h3><p>Tracked task lifecycle (pending → running → done/failed/cancelled).</p></div>
+    <div class="card"><h3>Concurrency</h3><p>Thread pool, async executor and sync primitives for parallel work.</p></div>
+    <div class="card"><h3>Monitoring</h3><p>Logging, metrics and tracing hooks to observe the engine.</p></div>
+  </div>
+</div></section>
+
+<section id="quickstart"><div class="wrap">
+  <h2>Quick start</h2>
+  <div class="cols">
+    <div>
+      <h3>Build &amp; test (CMake)</h3>
+      <pre><code><span class="c"># configure + build + test (Windows: use `;` in PowerShell)</span>
+cmake --preset dev
+cmake --build --preset dev
+ctest --preset dev --output-on-failure</code></pre>
+      <h3 style="margin-top:16px">CMake options</h3>
+      <pre><code>CORE_ENGINE_BUILD_TESTS    = ON   <span class="c"># unit/integration/smoke tests</span>
+CORE_ENGINE_BUILD_EXAMPLES = ON   <span class="c"># small usage samples</span>
+CORE_ENGINE_BUILD_C_ABI    = ON   <span class="c"># stable C facade (core::engine_c)</span>
+CORE_ENGINE_BUILD_SHARED   = OFF  <span class="c"># shared libs (OFF = static, default)</span></code></pre>
+    </div>
+    <div>
+      <h3>Use from C++</h3>
+      <pre><code><span class="k">#include</span> <span class="s">"core/core.hpp"</span>
+<span class="k">using namespace</span> core;
+
+<span class="k">int</span> main() {
+  SequentialIdGenerator ids;
+  ManualClock clock; <span class="c">// deterministic time</span>
+  events::EventBus bus(clock, ids);
+
+  <span class="k">auto</span> type = events::EventType::make(<span class="s">"job.ready"</span>);
+  <span class="c">// subscribe a typed handler, publish, drain() ...</span>
+}</code></pre>
+      <p class="muted" style="margin-top:10px">Link against the CMake target <code>core::engine</code>. Headers live under <code>include/core/</code>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <h2>30+ ways to use it</h2>
+  <p class="muted">The core is domain-agnostic. Here are concrete systems you can build on top of it (your rules, the engine's mechanics):</p>
+  <ul class="examples">
+    <li>Elevator / lift dispatching &amp; car scheduling</li>
+    <li>Smart queue / FIFO vision (retail, clinics, counters)</li>
+    <li>Order processing &amp; fulfillment pipelines</li>
+    <li>Workflow / approval state machines</li>
+    <li>Job &amp; task schedulers (priority / dependency-aware)</li>
+    <li>IoT device command &amp; telemetry routing</li>
+    <li>Game loop event &amp; action systems</li>
+    <li>Chat/message routing &amp; moderation pipelines</li>
+    <li>Notification &amp; alert fan-out</li>
+    <li>Rate-limited request handling</li>
+    <li>Resource booking (rooms, vehicles, slots)</li>
+    <li>Print / render farm job dispatch</li>
+    <li>Media transcoding queues</li>
+    <li>Build/CI task orchestration</li>
+    <li>ETL step scheduling &amp; execution</li>
+    <li>Robotics command sequencing</li>
+    <li>Traffic/light signal coordination (simulation)</li>
+    <li>Call-center / ticket routing</li>
+    <li>Inventory reservation &amp; allocation</li>
+    <li>Payment/retry workflows with guarded states</li>
+    <li>Simulation tick engines</li>
+    <li>Rule-based recommendation/decision services</li>
+    <li>Feature-flag / rollout decisioning</li>
+    <li>Document processing pipelines</li>
+    <li>Backoffice batch processing</li>
+    <li>Booking &amp; appointment systems</li>
+    <li>Warehouse picking/dispatch logic</li>
+    <li>Smart home automation rules</li>
+    <li>Network packet/event handling labs</li>
+    <li>Fleet management task assignment</li>
+    <li>Customer-support triage &amp; escalation</li>
+    <li>Access control / authorization decisions</li>
+  </ul>
+  <div class="note"><strong>Rule of thumb:</strong> if your system reacts to events, queues work, tracks state, allocates resources, decides, schedules or executes tasks — model the domain, let CORE ENGINE run the mechanics.</div>
+</div></section>
+
+<section id="c-abi"><div class="wrap">
+  <h2>Stable C ABI <span class="pill">no C++ types across the boundary</span></h2>
+  <p class="muted">A thin C facade (<code>core::engine_c</code> / <code>core_engine/core_engine.h</code>) exposes a versioned ABI so other languages can bind to CORE ENGINE without depending on C++ internals. Language bridges (Python, C#, Java, JS, Dart, PHP, …) belong in separate modules on top of this contract.</p>
+  <div class="cols">
+    <div>
+      <h3>C usage</h3>
+      <pre><code><span class="k">#include</span> <span class="s">"core_engine/core_engine.h"</span>
+<span class="k">#include</span> &lt;stdio.h&gt;
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+  printf(<span class="s">"core %s (abi %u)\n"</span>,
+         core_engine_version_string(),
+         core_engine_abi_version());
+
+  core_engine_state_machine_t* sm = core_engine_state_machine_create();
+  core_engine_state_machine_add_state(sm, 1, <span class="s">"idle"</span>);
+  core_engine_state_machine_add_state(sm, 2, <span class="s">"running"</span>);
+  core_engine_state_machine_set_initial(sm, 1);
+  core_engine_state_machine_add_transition(sm, 1, 2);
+  core_engine_state_machine_transition(sm, 2);
+  core_engine_state_machine_destroy(sm);
+  <span class="k">return</span> 0;
+}</code></pre>
+    </div>
+    <div>
+      <h3>ABI surface (0.1.0)</h3>
+      <table>
+        <tr><th>Area</th><th>Functions</th></tr>
+        <tr><td>Version / ABI</td><td><code>core_engine_abi_version</code>, <code>core_engine_version_*</code></td></tr>
+        <tr><td>Status</td><td><code>core_engine_status_name</code>, <code>core_engine_status_message_copy</code> (buffer-safe)</td></tr>
+        <tr><td>IDs</td><td>create / next / destroy (sequential generator)</td></tr>
+        <tr><td>Clock</td><td>manual clock create / now / advance / set / destroy (deterministic)</td></tr>
+        <tr><td>State machine</td><td>add state/transition, set initial, transition, current, reset</td></tr>
+        <tr><td>Config</td><td>create/set/validate config, log-level parse, timestamp format</td></tr>
+      </table>
+      <p class="muted" style="margin-top:10px">Handles are opaque. Errors are status codes. Buffers use explicit size + return-the-required-length semantics. No exceptions cross the ABI.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <h2>Status &amp; roadmap</h2>
+  <p><strong>v0.1.0</strong> — the core modules, the stabilized public C++ API, and the C ABI facade are implemented and tested (37 tests, including C ABI + install smoke). CI builds/tests on Linux, macOS and Windows (MSVC/GCC/Clang) and on both static and shared builds.</p>
+  <div class="grid">
+    <div class="card"><h3>Done</h3><p>Foundation, events, queues, states, resources, decisions, scheduling, execution, concurrency, monitoring, public API, C ABI facade, release docs.</p></div>
+    <div class="card"><h3>Next</h3><p>Extend the C ABI surface (more module handles), richer examples/benchmarks, packaging artifacts, and optional language bridges on top of the C ABI.</p></div>
+    <div class="card"><h3>Stability</h3><p>0.x: minors may break, patches fix (CMake <code>SameMinorVersion</code>). Strict SemVer after 1.0. C++ ABI is per-toolchain (rebuild); the C ABI is versioned.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>CORE ENGINE</strong> · MIT License · built in C++20. <span class="muted">Docs site served via GitHub Pages (<code>docs/site</code>).</span></p>
+</div></footer>
+</body>
+</html>

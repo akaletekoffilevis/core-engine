@@ -5,10 +5,11 @@
 #include "core/events/Event.hpp"
 #include "core/events/EventRegistry.hpp"
 #include "core/events/EventResult.hpp"
+#include "core/version.hpp"
 
 namespace core::events {
 
-class EventDispatcher {
+class CORE_ENGINE_API EventDispatcher {
  public:
   explicit EventDispatcher(EventRegistry& registry) noexcept;
 

@@ -135,10 +135,30 @@ target_link_libraries(core_engine_integration_event_flow PRIVATE core::engine)
 add_test(NAME event_flow COMMAND core_engine_integration_event_flow)
 
 add_test(NAME install_smoke COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_SOURCE_DIR}/install_smoke.cmake)
+
 # C ABI facade smoke test (C compiler)
 if(CORE_ENGINE_BUILD_C_ABI)
   add_executable(core_engine_c_abi_version c_api/version_test.c)
   target_link_libraries(core_engine_c_abi_version PRIVATE core::engine_c)
   target_include_directories(core_engine_c_abi_version PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../interoperability/c/include)
   add_test(NAME c_abi_version COMMAND core_engine_c_abi_version)
+
+  add_executable(core_engine_c_abi_handles c_api/handles_test.c)
+  target_link_libraries(core_engine_c_abi_handles PRIVATE core::engine_c)
+  target_include_directories(core_engine_c_abi_handles PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../interoperability/c/include)
+  add_test(NAME c_abi_handles COMMAND core_engine_c_abi_handles)
+endif()
+
+# Windows shared builds: copy runtime DLLs next to test executables so ctest can run them.
+if(WIN32 AND CORE_ENGINE_BUILD_SHARED)
+  add_custom_command(TARGET core_engine_smoke POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+      $<TARGET_FILE:core_engine> $<TARGET_FILE_DIR:core_engine_smoke>
+    COMMENT "Copying core_engine DLL next to tests")
+  if(TARGET core_engine_c)
+    add_custom_command(TARGET core_engine_smoke POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:core_engine_c> $<TARGET_FILE_DIR:core_engine_smoke>
+      COMMENT "Copying core_engine_c DLL next to tests")
+  endif()
 endif()

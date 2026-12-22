@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/common/Error.hpp"
+#include "core/version.hpp"
 
 #include <cstdint>
 #include <functional>
@@ -46,13 +47,13 @@ using StateId = Identifier<StateTag>;
 using ReservationId = Identifier<ReservationTag>;
 using ExecutionId = Identifier<ExecutionTag>;
 
-class IIdGenerator {
+class CORE_ENGINE_API IIdGenerator {
  public:
   virtual ~IIdGenerator() = default;
   [[nodiscard]] virtual std::uint64_t next() = 0;
 };
 
-class SequentialIdGenerator final : public IIdGenerator {
+class CORE_ENGINE_API SequentialIdGenerator final : public IIdGenerator {
  public:
   explicit SequentialIdGenerator(std::uint64_t start = 1) noexcept;
 

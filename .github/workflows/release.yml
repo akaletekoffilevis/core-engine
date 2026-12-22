@@ -1,13 +1,50 @@
-﻿name: release
+﻿name: Release
+
 on:
   push:
     tags: ['v*']
+
+permissions:
+  contents: write
+
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  package:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            generator: Unix Makefiles
+            ext: tar.gz
+          - os: macos-latest
+            generator: Unix Makefiles
+            ext: tar.gz
+          - os: windows-latest
+            generator: Visual Studio 17 2022
+            ext: zip
     steps:
       - uses: actions/checkout@v4
-      - uses: lukka/get-cmake@latest
-      - run: cmake --preset release
-      - run: cmake --build --preset release
-      - run: cpack --preset release || true
+
+      - name: Configure
+        run: cmake -S . -B build -G "${{ matrix.generator }}" -DCMAKE_INSTALL_PREFIX=install -DCORE_ENGINE_BUILD_TESTS=OFF -DCORE_ENGINE_BUILD_EXAMPLES=OFF -DCORE_ENGINE_BUILD_SHARED=ON
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Install
+        run: cmake --install build --config Release
+
+      - name: Package (Unix)
+        if: runner.os != 'Windows'
+        run: tar -czf core-engine-${{ github.ref_name }}-${{ runner.os }}.tar.gz -C install .
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        run: Compress-Archive -Path install/* -DestinationPath core-engine-${{ github.ref_name }}-Windows.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-engine-${{ github.ref_name }}-${{ runner.os }}
+          path: core-engine-${{ github.ref_name }}-${{ runner.os }}.${{ matrix.ext }}
