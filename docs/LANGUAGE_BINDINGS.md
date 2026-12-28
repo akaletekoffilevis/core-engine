@@ -355,7 +355,7 @@ func main() {
 
 ### 6. Java — `JNA`
 
-**Import = a `Library` interface loaded with `Native.load`.** Add JNA (`com.sun.jna:jna:5.14.0`) to Maven/Gradle, put the shared library on `java.library.path` (`-Djava.library.path=/abs/path/to/build/shared`).
+**Import = a `Library` interface loaded with `Native.load`.** Add JNA (`com.sun.jna:jna:5.14.0`) to Maven/Gradle, put the shared library on the JNA search path (`-Djna.library.path=/abs/path/to/build/shared`; JNA does not consult `java.library.path`).
 
 ```java
 import com.sun.jna.Library;
@@ -573,7 +573,7 @@ Tous les extraits de la section anglaise ci-dessus sont directement copiables et
 3. **Rust** — `libloading::Library::new` + `Symbol` (chargement à l'exécution), ou `extern "C"` + `build.rs` (liaison à l'édition).
 4. **Node.js / TypeScript** — `koffi.load(...)` + `lib.func(...)` (`npm install koffi`).
 5. **Go** — `cgo` avec `#cgo CFLAGS` / `#cgo LDFLAGS` et `#include "core_engine/core_engine.h"`.
-6. **Java** — `JNA` : interface `extends Library` + `Native.load("core_engine_c", ...)`, `-Djava.library.path=...`.
+6. **Java** — `JNA` : interface `extends Library` + `Native.load("core_engine_c", ...)`, `-Djna.library.path=...`.
 7. **Dart / Flutter** — `dart:ffi` : `DynamicLibrary.open(...)` + `lookupFunction`, embarquement de la bibliothèque selon la plateforme.
 8. **PHP** — `ext-ffi` : `FFI::cdef(déclarations, chemin)`, `FFI::string(...)` pour lire les chaînes C.
 

@@ -3,6 +3,11 @@ set(SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/..")
 set(BUILD_DIR "${CMAKE_CURRENT_LIST_DIR}/../build/install_smoke")
 set(INSTALL_DIR "${CMAKE_CURRENT_LIST_DIR}/../build/install_smoke_prefix")
 
+# Allow the caller to smoke-test the shared (or static) install variant.
+if(NOT DEFINED CORE_ENGINE_BUILD_SHARED)
+  set(CORE_ENGINE_BUILD_SHARED OFF)
+endif()
+
 file(REMOVE_RECURSE "${BUILD_DIR}" "${INSTALL_DIR}")
 file(MAKE_DIRECTORY "${BUILD_DIR}")
 
@@ -12,6 +17,7 @@ execute_process(
           -DCMAKE_BUILD_TYPE=Debug
           -DCORE_ENGINE_BUILD_TESTS=OFF
           -DCORE_ENGINE_BUILD_EXAMPLES=OFF
+          "-DCORE_ENGINE_BUILD_SHARED=${CORE_ENGINE_BUILD_SHARED}"
   RESULT_VARIABLE cfg_result
   OUTPUT_VARIABLE cfg_out
   ERROR_VARIABLE cfg_err

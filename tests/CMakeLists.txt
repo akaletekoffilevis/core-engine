@@ -134,7 +134,7 @@ add_executable(core_engine_integration_event_flow integration/event_flow.cpp)
 target_link_libraries(core_engine_integration_event_flow PRIVATE core::engine)
 add_test(NAME event_flow COMMAND core_engine_integration_event_flow)
 
-add_test(NAME install_smoke COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_SOURCE_DIR}/install_smoke.cmake)
+add_test(NAME install_smoke COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_SOURCE_DIR}/install_smoke.cmake -DCORE_ENGINE_BUILD_SHARED=${CORE_ENGINE_BUILD_SHARED})
 
 # C ABI facade smoke test (C compiler)
 if(CORE_ENGINE_BUILD_C_ABI)

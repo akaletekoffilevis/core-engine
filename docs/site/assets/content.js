@@ -456,7 +456,8 @@ target_link_libraries(my_app PRIVATE core::engine)
 #include <iostream>
 
 int main() {
-  std::cout << core::version() << '\\n';              // "0.2.0"
+  const auto v = core::version();
+  std::cout << v.major << '.' << v.minor << '.' << v.patch << '\\n';              // "0.2.0"
   std::cout << CORE_ENGINE_VERSION_MAJOR << '.'
             << CORE_ENGINE_VERSION_MINOR << '.'
             << CORE_ENGINE_VERSION_PATCH << '\\n';
@@ -478,7 +479,7 @@ int main() {
   if (err.code != ErrorCode::None) return 1;
   std::cout << task.value << ' ' << ev.value << '\\n'; // strongly typed IDs
 
-  ManualClock clock{0};                 // {{code.cmt.deterministic}}
+  ManualClock clock{};                 // {{code.cmt.deterministic}}
   clock.advance(std::chrono::milliseconds{250});
   std::cout << format_timestamp(clock.now()) << "\\n"; // decimal nanoseconds
 }`
@@ -642,8 +643,8 @@ int main() {
   engine.add_rule(Rule{
       make_id<DecisionTag>(ids, err), "vip", 100,
       [](const DecisionContext& ctx) {
-        const auto it = ctx.facts.find("tier");
-        return it != ctx.facts.end() && it->second == "vip";
+        const auto val = ctx.facts.get("tier");
+        return val.has_value() && *val == "vip";
       },
       "priority-lane", 90});
   engine.add_rule(Rule{
@@ -670,10 +671,10 @@ int main() {
 
   DependencyScheduler scheduler;
   const auto order = scheduler.schedule({
-      ScheduledTask{1, 1, {}},
-      ScheduledTask{2, 5, {1}},   // depends on task 1
-      ScheduledTask{3, 2, {1}},
-      ScheduledTask{4, 9, {2, 3}},
+      ScheduledTask{TaskId{1}, 1, {}},
+      ScheduledTask{TaskId{2}, 5, {TaskId{1}}},   // depends on task 1
+      ScheduledTask{TaskId{3}, 2, {TaskId{1}}},
+      ScheduledTask{TaskId{4}, 9, {TaskId{2}, TaskId{3}}},
   });
   if (!order.has_value()) {
     std::cerr << to_string(order.error().code) << '\\n';
@@ -714,6 +715,7 @@ int main() {
       id: "cabi-status", group: "cabi", file: "status.c",
       code: `#include "core_engine/core_engine.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 int main(void) {
   const core_engine_status_t st = CORE_ENGINE_INVALID_TRANSITION;
