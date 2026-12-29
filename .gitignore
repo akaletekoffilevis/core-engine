@@ -21,3 +21,11 @@ Thumbs.db
 
 # Local planning/spec notes (not part of the public repository)
 /docs/superpowers/
+
+# Language binding build artifacts
+/interoperability/node/node_modules/
+/interoperability/rust/target/
+/interoperability/dotnet/**/bin/
+/interoperability/dotnet/**/obj/
+/interoperability/python/**/*.egg-info/
+/interoperability/python/**/__pycache__/

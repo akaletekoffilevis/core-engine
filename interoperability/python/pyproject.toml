@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "core-engine"
+version = "0.2.0"
+description = "Python bindings for the CORE ENGINE C ABI (v1)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "CORE ENGINE contributors" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/akaletekoffilevis/core-engine"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core_engine*"]

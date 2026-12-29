@@ -1,0 +1,14 @@
+{
+  "name": "core-engine",
+  "version": "0.2.0",
+  "description": "Node.js bindings for the CORE ENGINE C ABI (v1) via koffi",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test/smoke.test.js"
+  },
+  "dependencies": {
+    "koffi": "^3.0.0"
+  },
+  "license": "MIT"
+}
