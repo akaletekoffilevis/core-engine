@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**API:** [docs/PUBLIC_API.md](docs/PUBLIC_API.md) · **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · **[Other languages (Python, C#, Rust, Node.js, Go, Java, Dart, PHP)](docs/LANGUAGE_BINDINGS.md)** · **Docs site source:** [`docs/site/index.html`](docs/site/index.html) (deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`)
+**API:** [docs/PUBLIC_API.md](docs/PUBLIC_API.md) · **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · **Benchmarks:** [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · **[Other languages (Python, C#, Rust, Node.js, Go, Java, Dart, PHP)](docs/LANGUAGE_BINDINGS.md)** · **Docs site source:** [`docs/site/index.html`](docs/site/index.html) (deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`)
 
 ---
 

@@ -1,2 +1,4 @@
-﻿# Placeholder: benchmarks will be added once modules exist (Google Benchmark).
-# See docs/ROADMAP.md Phase 13+ / spec section 13.4.
+﻿# Minimal dependency-free benchmarks using std::chrono.
+add_executable(core_bench core_bench.cpp)
+target_link_libraries(core_bench PRIVATE core::engine)
+target_compile_features(core_bench PRIVATE cxx_std_20)
