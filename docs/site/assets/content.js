@@ -893,6 +893,28 @@ int main(void) {
     { en: "Download / upload manager", fr: "Gestionnaire de téléchargements", cat: "orchestration", modules: "Queues · Execution · States" }
   ],
 
+  /* ---------------------------------------------------------------- Documentation links */
+  docs: [
+    { en: "Public API & stability", fr: "API publique & stabilité", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/PUBLIC_API.md", text: "Public API surface, version macros, stability guarantees" },
+    { en: "Architecture", fr: "Architecture", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/ARCHITECTURE.md", text: "Modules, data flow, concurrency, monitoring" },
+    { en: "C ABI guide", fr: "Guide ABI C", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/C_ABI_GUIDE.md", text: "Opaque handles, status codes, buffers, linking" },
+    { en: "Quick start", fr: "Démarrage rapide", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/QUICKSTART.md", text: "Multi-language quick start snippets" },
+    { en: "Language bindings", fr: "Liaisons langages", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/LANGUAGE_BINDINGS.md", text: "Python, C#, Rust, Node, Go, Java, Dart, PHP" },
+    { en: "Core concepts", fr: "Concepts fondamentaux", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/CORE_CONCEPTS.md", text: "Engine configuration, validation" },
+    { en: "Event system", fr: "Système d'événements", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/EVENT_SYSTEM.md", text: "EventBus, dispatcher, registry, handlers" },
+    { en: "Queue system", fr: "Système de files", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/QUEUE_SYSTEM.md", text: "FIFO, LIFO, priority queues" },
+    { en: "State system", fr: "Système d'états", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/STATE_SYSTEM.md", text: "State machine, guarded transitions" },
+    { en: "Resource system", fr: "Système de ressources", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/RESOURCE_SYSTEM.md", text: "Resource manager, reservations" },
+    { en: "Decision engine", fr: "Moteur de décision", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/DECISION_ENGINE.md", text: "Rules, policies, arbitration" },
+    { en: "Scheduling", fr: "Ordonnancement", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/SCHEDULING_SYSTEM.md", text: "FIFO, priority, dependency scheduling" },
+    { en: "Execution engine", fr: "Moteur d'exécution", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/EXECUTION_ENGINE.md", text: "Executor, task lifecycle" },
+    { en: "Concurrency", fr: "Concurrence", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/CONCURRENCY.md", text: "Thread pool, async executor" },
+    { en: "Monitoring", fr: "Monitoring", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/MONITORING.md", text: "Logging, metrics, tracing" },
+    { en: "Error handling", fr: "Gestion d'erreurs", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/ERROR_HANDLING.md", text: "Result, VoidResult, Error" },
+    { en: "Benchmarks", fr: "Benchmarks", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/BENCHMARKS.md", text: "Micro-benchmark results and reproduction" },
+    { en: "Support", fr: "Support", href: "https://github.com/akaletekoffilevis/core-engine/blob/main/docs/SUPPORT.md", text: "Support channels and policies" },
+  ],
+
   /* ---------------------------------------------------------------- Changelog */
   changelog: [
     {

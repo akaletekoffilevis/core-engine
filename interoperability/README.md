@@ -27,4 +27,4 @@ The C facade exposes a versioned ABI (`CORE_ENGINE_C_ABI_VERSION`, currently 1) 
 
 ## Status
 
-C ABI facade: present (versioned ABI 1, expanded handle/operation surface). Language bridges: initial typed wrappers provided for Python, .NET, Node.js and Rust under `interoperability/<lang>/` (each with tests). Go/PHP/Dart remain documented-only pending runtimes.
+C ABI facade: present (versioned ABI 1, expanded handle/operation surface). Language bridges: typed wrappers provided for Python, .NET, Node.js, Rust, Go, PHP and Dart under `interoperability/<lang>/`. Python/.NET/Node/Rust include tests; Go/PHP/Dart are provided as source (runtimes not available in this environment) and mirror the documented ABI usage.

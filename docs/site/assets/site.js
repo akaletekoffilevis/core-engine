@@ -342,6 +342,11 @@
         entries.push({ title: "v" + c.version, group: t("nav.changelog") || "Changelog", href: "#changelog", text: items.join(" ").slice(0, 240) });
       });
     }
+    if (CONTENT.docs) {
+      CONTENT.docs.forEach(d => {
+        entries.push({ title: lang === "fr" ? d.fr : d.en, group: t("nav.docs") || "Docs", href: d.href, text: d.text });
+      });
+    }
     // FAQ questions + answers
     for (let i = 1; i <= 7; i++) {
       const q = t("faq.q" + i);

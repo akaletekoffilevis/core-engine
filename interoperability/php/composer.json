@@ -1,0 +1,13 @@
+{
+  "name": "akaletekoffilevis/core-engine",
+  "description": "PHP bindings for the CORE ENGINE C ABI (v1) via ext-ffi",
+  "type": "library",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": { "CoreEngine\\": "src/" }
+  },
+  "require": {
+    "php": ">=8.1",
+    "ext-ffi": "*"
+  }
+}
