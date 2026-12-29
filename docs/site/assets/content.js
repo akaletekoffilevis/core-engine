@@ -891,5 +891,43 @@ int main(void) {
     { en: "Customer-support triage & escalation", fr: "Triage et escalade support client", cat: "decisions", modules: "Decisions · Queues · States" },
     { en: "Access control / authorization", fr: "Contrôle d'accès / autorisation", cat: "decisions", modules: "Decisions · Constraints · Metadata" },
     { en: "Download / upload manager", fr: "Gestionnaire de téléchargements", cat: "orchestration", modules: "Queues · Execution · States" }
-  ]
+  ],
+
+  /* ---------------------------------------------------------------- Changelog */
+  changelog: [
+    {
+      version: "0.2.0", date: "2026-12-22",
+      en: [
+        "Extended the stable C ABI (v1): opaque handles for IDs, clock, state machine, config, status helpers, log-level parsing, timestamp formatting.",
+        "Shared-library support (CORE_ENGINE_BUILD_SHARED=ON) with exported symbols and Windows runtime handling.",
+        "GitHub Actions CI (Linux/macOS/Windows, static + shared), GitHub Pages docs deployment, release packaging workflow.",
+        "Bilingual docs site: EN/FR, day/night theme, responsive Tailwind CDN, 10 quickstarts, cookbook, filterable ABI reference, 34 use cases, FAQ/glossary, search, copy buttons.",
+        "Bilingual + multi-language docs: README.fr.md, QUICKSTART.md, C_ABI_GUIDE.md, LANGUAGE_BINDINGS.md, AGENTS.md.",
+        "Pure-C static consumers now link the C++ runtime automatically via the installed CMake package config.",
+      ],
+      fr: [
+        "Extension de l'ABI C stable (v1) : poignées opaques pour IDs, horloge, machine à états, config, aides de statut, analyse de niveau de log, formatage d'horodatage.",
+        "Support des bibliothèques partagées (CORE_ENGINE_BUILD_SHARED=ON) avec symboles exportés et gestion du runtime Windows.",
+        "CI GitHub Actions (Linux/macOS/Windows, statique + partagé), déploiement Pages, workflow de packaging.",
+        "Site de docs bilingue : EN/FR, thème jour/nuit, responsive Tailwind CDN, 10 quickstarts, cookbook, référence ABI filtrable, 34 cas d'usage, FAQ/glossaire, recherche, copie.",
+        "Docs bilingues et multi-langages : README.fr.md, QUICKSTART.md, C_ABI_GUIDE.md, LANGUAGE_BINDINGS.md, AGENTS.md.",
+        "Les consommateurs C statiques lient désormais le runtime C++ automatiquement via le package CMake installé.",
+      ],
+    },
+    {
+      version: "0.1.0", date: "2026-12-22",
+      en: [
+        "C++20 core engine library with modular public headers.",
+        "Foundation types, deterministic event system, FIFO/LIFO/priority queues, guarded state machine, resource manager, decision engine, scheduling, execution, concurrency, monitoring.",
+        "Public API stabilization: version/feature macros, visibility macro, CMake package install/export, smoke tests.",
+        "Stable C ABI facade (core::engine_c) with versioned ABI; no language bridges.",
+      ],
+      fr: [
+        "Bibliothèque moteur C++20 avec en-têtes publics modulaires.",
+        "Types fondamentaux, système d'événements déterministe, files FIFO/LIFO/priorité, machine à états gardée, gestionnaire de ressources, moteur de décision, ordonnancement, exécution, concurrence, monitoring.",
+        "Stabilisation de l'API publique : macros de version/fonctionnalités, macro de visibilité, installation/export CMake, smoke tests.",
+        "Façade ABI C stable (core::engine_c) avec ABI versionnée ; aucune passerelle de langage.",
+      ],
+    },
+  ],
 };

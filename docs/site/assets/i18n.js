@@ -18,6 +18,7 @@ window.CE_I18N = {
     "nav.build": "Build & install",
     "nav.usecases": "Use cases",
     "nav.faq": "FAQ & glossary",
+    "nav.changelog": "Changelog",
     "nav.group.start": "Getting started",
     "nav.group.core": "Core reference",
     "nav.group.more": "Resources",
@@ -199,6 +200,9 @@ window.CE_I18N = {
 
     /* faq */
     "sec.num.faq": "08 / FAQ & glossary",
+    "sec.num.changelog": "09 / Changelog",
+    "changelog.title": "Release notes",
+    "changelog.desc": "Notable changes to CORE ENGINE, mirroring CHANGELOG.md.",
     "faq.title": "Questions, terminology, next steps",
     "faq.q1": "Is CORE ENGINE a framework?",
     "faq.a1": "No. It is a library of generic mechanics with no inversion of control: you instantiate the components you want and call them directly from your own code.",
@@ -281,6 +285,7 @@ window.CE_I18N = {
     "nav.build": "Compilation & installation",
     "nav.usecases": "Cas d'usage",
     "nav.faq": "FAQ & glossaire",
+    "nav.changelog": "Journal des changements",
     "nav.group.start": "Premiers pas",
     "nav.group.core": "Référence cœur",
     "nav.group.more": "Ressources",
@@ -462,6 +467,9 @@ window.CE_I18N = {
 
     /* faq */
     "sec.num.faq": "08 / FAQ & glossaire",
+    "sec.num.changelog": "09 / Journal des changements",
+    "changelog.title": "Notes de version",
+    "changelog.desc": "Changements notables de CORE ENGINE, reprenant CHANGELOG.md.",
     "faq.title": "Questions, terminologie, suites",
     "faq.q1": "CORE ENGINE est-il un framework ?",
     "faq.a1": "Non. C'est une bibliothèque de mécanismes génériques sans inversion de contrôle : vous instanciez les composants voulus et les appelez directement depuis votre code.",

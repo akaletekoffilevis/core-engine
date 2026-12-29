@@ -243,6 +243,21 @@
     });
   }
 
+  function renderChangelog() {
+    const el = document.getElementById("changelog-list");
+    if (!el || !CONTENT.changelog) return;
+    el.innerHTML = CONTENT.changelog.map(c => {
+      const items = (lang === "fr" ? c.fr : c.en) || [];
+      return '<article class="surface rounded-xl p-5">' +
+        '<div class="flex items-baseline gap-3 mb-3">' +
+        '<span class="chip chip-accent mono">v' + esc(c.version) + '</span>' +
+        '<span class="text-xs muted">' + esc(c.date) + '</span></div>' +
+        '<ul class="text-sm space-y-1.5" style="color:var(--ink-soft)">' +
+        items.map(i => '<li class="flex gap-2"><span style="color:var(--accent-ink)">•</span><span>' + esc(i) + '</span></li>').join("") +
+        '</ul></article>';
+    }).join("");
+  }
+
   function renderStaticBlocks() {
     const blocks = {
       "qs-build": "terminal",
@@ -269,6 +284,7 @@
     renderAbi();
     renderCMakeOptions();
     renderUseCases();
+    renderChangelog();
     applyTheme(localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   }
 
@@ -318,8 +334,30 @@
       entries.push({ title: lang === "fr" ? u.fr : u.en, group: t("use.title"), href: "#usecases", text: u.modules });
     });
     CONTENT.cookbook.forEach(s => {
-      entries.push({ title: s.file, group: t("cook.title"), href: "#cookbook", text: s.id });
+      entries.push({ title: s.file, group: t("cook.title"), href: "#cookbook", text: s.id + " " + stripTags(String(s.code || "")).slice(0, 240) });
     });
+    if (CONTENT.changelog) {
+      CONTENT.changelog.forEach(c => {
+        const items = (lang === "fr" ? c.fr : c.en) || [];
+        entries.push({ title: "v" + c.version, group: t("nav.changelog") || "Changelog", href: "#changelog", text: items.join(" ").slice(0, 240) });
+      });
+    }
+    // FAQ questions + answers
+    for (let i = 1; i <= 7; i++) {
+      const q = t("faq.q" + i);
+      const a = t("faq.a" + i);
+      if (q && q !== "faq.q" + i) {
+        entries.push({ title: q, group: t("nav.faq") || "FAQ", href: "#faq", text: stripTags(String(a || "")).slice(0, 240) });
+      }
+    }
+    // Glossary terms + definitions
+    for (let i = 1; i <= 6; i++) {
+      const term = t("glossary." + i + ".t");
+      const def = t("glossary." + i + ".d");
+      if (term && term !== "glossary." + i + ".t") {
+        entries.push({ title: term, group: t("nav.faq") || "Glossary", href: "#faq", text: stripTags(String(def || "")).slice(0, 240) });
+      }
+    }
     searchIndex = entries;
   }
 
